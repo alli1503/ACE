@@ -1,0 +1,27 @@
+package org.ace.exercise;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/exercise")
+public class ExerciseController {
+    private final ExerciseService exerciseService;
+
+    @Autowired
+    public ExerciseController(ExerciseService exerciseService) {
+        this.exerciseService = exerciseService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Exercise>> getExercises() {
+        List<Exercise> exercises = exerciseService.getAll();
+        return new ResponseEntity<>(exercises, HttpStatus.OK);
+    }
+}
