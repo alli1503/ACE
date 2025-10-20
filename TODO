@@ -1,0 +1,47 @@
+exercise - each exercise
+
+workout - collection of exercises and their sets, reps, weights and time
+
+tracker service - Brukeren kan huke av [DONE] når øvelsen er fullført.
+Hvis antall sett, reps, vekt eller tid er endret, kan dette justeres før man klikker [DONE].
+Neste gang øvelsen kjøres, vises de justerte verdiene fra forrige gang.
+
+
+recorder service - history of past workouts and its data is fetched to be used in workout values.
+			also used by user,  to check workout history
+
+resolver - drop this? ble used av bogdan for å determine win/loss.
+
+TODO LIST:
+
+Exercise service:
+[ ] model: id, name, description
+[ ] CRUD endpoints: GET, POST
+Workout service:
+[ ] model: id, List<exercise>, weight, sets, reps, type (prebuild vs custom workout)
+hashMap <exercise, exerciseSpecs>
+[ ] endpoints (GET, POST, PUT, DELETE)
+[ ] synchronous communication with exercise service
+Tracker service
+[ ] id, user_id, workout_id, date, start_time, end_time, duration date
+[ ] depends on workout service -> asynchronous communication RabbitMQ
+[ ] endpoints: POST to log a workout, GET receive progress)
+Recorder service
+[ ] id, user_id, workout_id, date, start_time, end_time, duration date
+[ ] asynchronous communication with tracker service
+[ ] endpoints (GET, POST, PUT, DELETE)
+User service
+[ ] id, name, email, password
+[ ] authentication
+[ ] endproints: GET, POST
+Frontend
+[ ] basic UI
+[ ] basic frontend functionality: login, see premade workouts, create/edit workouts, view history
+[ ] connect with backend
+
+For later:
+[ ] database -> exercise DB, workout DB, Tracking DB, recorder DB,  user DB (postgreSQL?)
+[ ] consul
+[ ] gateway
+[ ] cucumber
+…
