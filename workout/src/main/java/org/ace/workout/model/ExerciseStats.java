@@ -14,5 +14,35 @@ public class ExerciseStats {
         this.reps = reps;
     }
 
+    public int getMinutes() {
+        return minutes;
+    }
 
+    public void setMinutes(int minutes) {
+        this.minutes = minutes;
+    }
+
+    public double getKg() {
+        return kg;
+    }
+
+    public void setKg(double kg) {
+        this.kg = kg;
+    }
+
+    public int getSets() {
+        return sets;
+    }
+
+    public void setSets(int sets) {
+        this.sets = sets;
+    }
+
+    public int getReps() {
+        return reps;
+    }
+
+    public void setReps(int reps) {
+        this.reps = reps;
+    }
 }

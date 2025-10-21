@@ -8,7 +8,5 @@ import java.util.HashMap;
 
 public interface WorkoutService {
 
-    public HashMap<Long, ExerciseStats> getAllID();
-
     public Workout getWorkout();
 }

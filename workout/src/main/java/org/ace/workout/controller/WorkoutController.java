@@ -25,19 +25,7 @@ public class WorkoutController {
 
     @GetMapping
     public ResponseEntity<Workout> getWorkout() {  //HashMap<Long, ExerciseStats>
-        //HashMap<Long,ExerciseStats> workoutMap = workoutService.getAllID();
         Workout workout = workoutService.getWorkout();
-        //System.out.println(workoutMap.get(1L));
-        //System.out.println(workoutMap.get(2L));
-        //System.out.println(workoutMap.get(3L));
         return  new ResponseEntity<>(workout, HttpStatus.OK);
     }
-
-    /*
-     @GetMapping
-    public ResponseEntity<HashMap<ExerciseDto, ExerciseStats>> getWorkout() {
-        HashMap<ExerciseDto,ExerciseStats> workout = workoutService.getAll();
-        return  new ResponseEntity<>(workout, HttpStatus.OK);
-    }
-    */
 }

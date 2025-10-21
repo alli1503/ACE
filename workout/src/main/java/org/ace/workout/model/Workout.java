@@ -1,21 +1,21 @@
 package org.ace.workout.model;
-
-import org.ace.workout.dto.ExerciseDto;
-
 import java.util.HashMap;
 
 public class Workout {
-    //HashMap<ExerciseDto,ExerciseStats> getWorkouts();
-    HashMap<ExerciseDto,ExerciseStats> workoutList = new HashMap<>();
+    private HashMap<Long ,ExerciseStats> workoutList = new HashMap<>();
     public Workout(){
 
     }
 
-    public void addExercise(ExerciseDto exercise, ExerciseStats stats) {
-        workoutList.put(exercise, stats);
+    public void addExercise(Long exerciseId, ExerciseStats stats) {
+        workoutList.put(exerciseId, stats);
     }
 
-    public HashMap<ExerciseDto, ExerciseStats> getWorkoutList() {
+    public HashMap<Long, ExerciseStats> getWorkoutList() {
         return workoutList;
+    }
+
+    public void setWorkoutList(HashMap<Long, ExerciseStats> workoutList) {
+        this.workoutList = workoutList;
     }
 }
