@@ -16,5 +16,6 @@ public class ExerciseService {
 
     public List<Exercise> getAll() {
         return repo.getExercises();
+
     }
 }
