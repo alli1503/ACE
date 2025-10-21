@@ -9,16 +9,8 @@ import java.util.List;
 
 public interface ExerciseService {
 
-
-    //private final ExerciseRepository repo;
-
-    //@Autowired
-    //public ExerciseService(ExerciseRepository repo) {
-    //    this.repo = repo;
-    //}
-
     public List<Exercise> getAll();
-    //    return repo.getExercises();
+
 
 
 }

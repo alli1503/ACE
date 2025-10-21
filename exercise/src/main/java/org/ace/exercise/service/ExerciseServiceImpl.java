@@ -20,7 +20,7 @@ import java.util.List;
 public class ExerciseServiceImpl implements ExerciseService {
 
 
-    //private final ExerciseRepository repo;
+
     private final List<Exercise> testList = new ArrayList<>();
 
     public ExerciseServiceImpl() {
