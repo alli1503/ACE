@@ -14,7 +14,7 @@ resolver - drop this? ble used av bogdan for å determine win/loss.
 
 TODO LIST:
 
-Exercise service:
+Exercise service:     working on it in branch Eskil
 [ ] model: id, name, description
 [ ] CRUD endpoints: GET, POST
 Workout service:
