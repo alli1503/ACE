@@ -1,4 +1,4 @@
-package org.ace.exercise;
+package org.ace.exercise.model;
 
 
 

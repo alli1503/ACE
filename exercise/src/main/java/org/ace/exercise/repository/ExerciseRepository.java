@@ -1,12 +1,13 @@
-package org.ace.exercise;
+package org.ace.exercise.repository;
 
-import org.springframework.stereotype.Repository;
+//import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Repository
+//@Repository
 public class ExerciseRepository {
+    /*
     private final List<Exercise> exercises = new ArrayList<>();
 
     public ExerciseRepository() {
@@ -19,5 +20,5 @@ public class ExerciseRepository {
         }
     }
     public List<Exercise> getExercises() { return exercises; }
-
+*/
 }

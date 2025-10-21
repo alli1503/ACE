@@ -1,17 +1,17 @@
 [
   {
-    "Id": 1,
-    "Name": "squats",
-    "Description": "light-weight"
+    "id": 1,
+    "name": "squats",
+    "description": "light-weight"
   } ,
   {
-    "Id": 2,
-    "Name": "pull-up",
-    "Description": "lift body"
+    "id": 2,
+    "name": "pull-up",
+    "description": "lift body"
   },
   {
-    "Id": 1,
-    "Name": "curl",
-    "Description": "easy curl dude"
+    "id": 1,
+    "name": "curl",
+    "description": "easy curl dude"
   }
 ]
