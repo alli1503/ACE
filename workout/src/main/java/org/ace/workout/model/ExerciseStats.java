@@ -13,4 +13,6 @@ public class ExerciseStats {
         this.sets = sets;
         this.reps = reps;
     }
+
+
 }
