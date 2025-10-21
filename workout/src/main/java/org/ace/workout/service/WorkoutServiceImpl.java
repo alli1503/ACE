@@ -15,7 +15,7 @@ import java.util.List;
 public class WorkoutServiceImpl implements WorkoutService {
 
 
-    private ExerciseClient exerciseClient;
+    private final ExerciseClient exerciseClient;
     private final HashMap<ExerciseDto,ExerciseStats> testList = new HashMap<>();
 
 
