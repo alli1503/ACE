@@ -1,6 +1,21 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 
-export default function LogWorkout () {
+export default function LogWorkout() {
+    const [exercises, setExercises] = useState([]);
+    useEffect(() => {
+        const fetchExercises = async () => {
+            try {
+                const res = await fetch("http://localhost:8001/api/exercise");
+                const data = await res.json();
+                setExercises(data);
+            } catch (err) {
+                console.error("Error fetching exercises: ", err);
+            }
+        }
+        fetchExercises();
+    }, []);
+
+
     return (
         <div className="dashboard">
             <header className="dashboard-header">
@@ -10,14 +25,19 @@ export default function LogWorkout () {
             <main className="main-content">
                 <h2>Exercises</h2>
                 <select className="select-container">
-                    <option name="squats">Squats</option>
-                    <option name="deadlift">Deadlift</option>
-                    <option name="bench press">Bench Press</option>
-                    <option name="bicecurl">Bicep curl</option>
+                    {exercises.length > 0 ? (
+                        exercises.map((exercises) => (
+                        <option key={exercises.id} value={exercises.name}>
+                            {exercises.name}
+                        </option>
+                    ))
+                    ) : (
+                        <option disabled>Loading exercises...</option>
+                    )}
                 </select>
                 <form className="form-container">
-                    <input type="text" id="sets" value="Sets"/><br/>
-                    <input type="text" id="reps" value="Reps"/><br/>
+                    <input type="text" id="sets" placeholder="Sets"/><br/>
+                    <input type="text" id="reps" placeholder="Reps"/><br/>
                 </form>
             </main>
         </div>

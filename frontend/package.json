@@ -13,6 +13,8 @@
   },
   "main": "index.js",
   "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "cors": "^2.8.5",
     "esbuild": "^0.25.11",
     "fdir": "^6.5.0",
     "nanoid": "^3.3.11",

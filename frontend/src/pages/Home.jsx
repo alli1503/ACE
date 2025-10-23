@@ -1,6 +1,7 @@
 import React from "react";
+import {Link} from "react-router-dom";
 
-export default function Home () {
+export default function Home() {
     return (
         <div className="dashboard">
             <header className="dashboard-header">
@@ -11,8 +12,12 @@ export default function Home () {
             <main className="main-content">
                 <h2>Quick Actions</h2>
                 <div className="button-container">
-                    <button>Start new workout</button>
-                    <button>View progress chart</button>
+                    <Link to="/programs">
+                        <button>Start new workout</button>
+                    </Link>
+                    <Link to="/progress">
+                        <button>View progress chart</button>
+                    </Link>
                 </div>
             </main>
         </div>
