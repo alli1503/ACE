@@ -37,9 +37,12 @@ User service
 [ ] authentication
 [ ] endproints: GET, POST
 Frontend
-[ ] basic UI
-[ ] basic frontend functionality: login, see premade workouts, create/edit workouts, view history
-[ ] connect with backend
+[x] basic UI
+[ ] login
+[ ] see premade workouts - ongoing Camila
+[ ] create/edit workouts - ongoing Camila
+[ ] view history
+[ ] connect with backend - ongoing Camila
 
 For later:
 [ ] database -> exercise DB, workout DB, Tracking DB, recorder DB,  user DB (postgreSQL?)
