@@ -7,12 +7,10 @@ import org.ace.workout.service.WorkoutService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/workout")
@@ -26,8 +24,14 @@ public class WorkoutController {
 
 
     @GetMapping
-    public ResponseEntity<Workout> getWorkout() {  //HashMap<Long, ExerciseStats>
-        Workout workout = workoutService.getWorkout();
-        return  new ResponseEntity<>(workout, HttpStatus.OK);
+    public ResponseEntity<List<Workout>> getWorkout() {  //HashMap<Long, ExerciseStats>
+        List<Workout> workout = workoutService.getWorkout();
+        return new ResponseEntity<>(workout, HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<Workout> addWorkout(@RequestBody Workout workout) {
+        Workout savedWorkout = workoutService.addWorkout(workout);
+        return new ResponseEntity<>(savedWorkout, HttpStatus.CREATED);
     }
 }
