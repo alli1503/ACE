@@ -5,8 +5,11 @@ import org.ace.workout.model.ExerciseStats;
 import org.ace.workout.model.Workout;
 
 import java.util.HashMap;
+import java.util.List;
 
 public interface WorkoutService {
 
-    public Workout getWorkout();
+    List<Workout> getWorkout();
+    Workout addWorkout(Workout workout);
+
 }

@@ -3,7 +3,7 @@ package org.ace.workout.model;
 import java.util.HashMap;
 
 public class WorkoutDay {
-    private String dayName; // Push, Pull, Legs
+    private String dayName;
     private HashMap<String, ExerciseStats> exercises = new HashMap<>();
 
     public WorkoutDay() {}

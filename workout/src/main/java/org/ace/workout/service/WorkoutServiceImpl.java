@@ -9,7 +9,10 @@ import org.ace.workout.model.WorkoutDay;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class WorkoutServiceImpl implements WorkoutService {
@@ -18,6 +21,8 @@ public class WorkoutServiceImpl implements WorkoutService {
     private final ExerciseClient exerciseClient;
     private final Workout workout = new Workout();
     private final WorkoutDay workoutDay = new WorkoutDay();
+
+    private final Map<Long, Workout> workouts = new HashMap<>();
 
     @Autowired
     public WorkoutServiceImpl(ExerciseClient exerciseClient) {
@@ -30,9 +35,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         try {
             List<ExerciseDto> exercises = exerciseClient.getExercises();
 
-            workout.setId(1L);
-            workout.setName("Push/Pull/Legs");
-            workout.setGoal("Hypertrophy");
+            Workout firstWorkout = new Workout(1L, "Push/Pull/Legs", "Hypertrophy");
 
             WorkoutDay pushDay = new WorkoutDay("Push");
             WorkoutDay pullDay = new WorkoutDay("Pull");
@@ -50,9 +53,11 @@ public class WorkoutServiceImpl implements WorkoutService {
                 }
             }
 
-            workout.addDay(pushDay);
-            workout.addDay(pullDay);
-            workout.addDay(legDay);
+            firstWorkout.addDay(pushDay);
+            firstWorkout.addDay(pullDay);
+            firstWorkout.addDay(legDay);
+
+            workouts.put(firstWorkout.getId(), firstWorkout);
 
 
             /*workout.setId(1L);
@@ -71,8 +76,18 @@ public class WorkoutServiceImpl implements WorkoutService {
     }
 
     @Override
-    public Workout getWorkout(){
+    public List<Workout> getWorkout(){
+        return new ArrayList<>(workouts.values());
+    }
+
+    @Override
+    public Workout addWorkout(Workout workout){
+        if (workout.getId() == null) {
+            workout.setId((long) (workouts.size() + 1));
+        }
+        workouts.put(workout.getId(), workout);
         return workout;
+
     }
 
 }

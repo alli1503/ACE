@@ -14,6 +14,8 @@ resolver - drop this? ble used av bogdan for å determine win/loss.
 
 TODO LIST:
 
+Eskil: Thinking before fiddeling with posts and recorder service. we might just dockerise and add postgres. that way we don't implement storing data twice.
+
 Exercise service:     
 [X] model: id, name, description
 [X] CRUD endpoints: GET
