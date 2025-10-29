@@ -27,7 +27,7 @@ public class WorkoutController {
 
     @GetMapping
     public ResponseEntity<Workout> getWorkout() {  //HashMap<Long, ExerciseStats>
-        Workout workout = workoutService.getWorkout();
+        Workout workout = workoutService.findWorkoutById(1l);
         return  new ResponseEntity<>(workout, HttpStatus.OK);
     }
 }

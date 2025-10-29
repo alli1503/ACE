@@ -25,7 +25,7 @@ public class ExerciseController {
 
     @GetMapping
     public ResponseEntity<List<Exercise>> getExercises() {
-        List<Exercise> exercises = exerciseService.getAll();
+        List<Exercise> exercises = exerciseService.findAll();
         return new ResponseEntity<>(exercises, HttpStatus.OK);
     }
 }

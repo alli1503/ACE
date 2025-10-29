@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface ExerciseService {
 
+    public List<Exercise> findAll();
     public List<Exercise> getAll();
 
 

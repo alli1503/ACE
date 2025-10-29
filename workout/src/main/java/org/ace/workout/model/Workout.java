@@ -1,13 +1,20 @@
 package org.ace.workout.model;
+
+
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
+@Entity
 public class Workout {
+    @Id
+    @GeneratedValue
     private Long id;
     private String name;
     private String goal;
-    private List<WorkoutDay> days = new ArrayList<>();
+    @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
+    private List<WorkoutSession> sessions = new ArrayList<>();
     public Workout(){
 
     }
@@ -18,16 +25,16 @@ public class Workout {
         this.goal = goal;
     }
 
-    public void addDay(WorkoutDay day) {
-        days.add(day);
+    public void addSessions(WorkoutSession day) {
+        sessions.add(day);
     }
 
-    public List<WorkoutDay> getDays() {
-        return days;
+    public List<WorkoutSession> getSessions() {
+        return sessions;
     }
 
-    public void setDays(List<WorkoutDay> days) {
-        this.days = days;
+    public void setDays(List<WorkoutSession> days) {
+        this.sessions = days;
     }
 
     public Long getId() {

@@ -1,9 +1,14 @@
 package org.ace.exercise.model;
 
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
-
+@Entity
 public class Exercise {
+    @Id
+    @GeneratedValue
     private Long Id;
     private String Name;
     private String Description;
