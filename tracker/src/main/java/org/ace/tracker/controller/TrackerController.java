@@ -5,9 +5,7 @@ import org.ace.tracker.service.TrackerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,5 +25,10 @@ public class TrackerController {
     public ResponseEntity<List<Tracker>> getTracker() {
         List<Tracker> trackers = trackerService.getAll();
         return new ResponseEntity<>(trackers, HttpStatus.OK);
+    }
+
+    @PostMapping
+    public ResponseEntity<Tracker> createTracker(@RequestBody Tracker tracker) {
+        return new ResponseEntity<>(trackerService.addTracker(tracker), HttpStatus.CREATED);
     }
 }

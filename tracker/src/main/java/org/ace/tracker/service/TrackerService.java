@@ -7,4 +7,6 @@ import java.util.List;
 public interface TrackerService {
 
     public List<Tracker> getAll();
+
+    public Tracker addTracker(Tracker tracker);
 }
