@@ -1,24 +1,23 @@
 package org.ace.exercise.repository;
+import org.ace.exercise.model.Exercise;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-//import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
+public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
 
-//@Repository
-public class ExerciseRepository {
-    /*
-    private final List<Exercise> exercises = new ArrayList<>();
+    //legger til denne så vi vet hva vi får av jpa
+    // Methods provided by JpaRepository:
 
-    public ExerciseRepository() {
-        for (int i = 0; i < 5; i++) {
-            exercises.add(new Exercise(
-                    (long) i,
-                    "Deadlift",
-                    "Strength training exercise"
-            ));
-        }
-    }
-    public List<Exercise> getExercises() { return exercises; }
-*/
+    // findAll() : List<Exercise>
+    // findById(Long id) : Optional<Exercise>
+    // save(Exercise entity) : Exercise
+    // saveAll(Iterable<Exercise> entities) : List<Exercise>
+    // deleteById(Long id) : void
+    // delete(Exercise entity) : void
+    // deleteAll() : void
+    // existsById(Long id) : boolean
+    // count() : long
+    // flush() : void
+    // saveAndFlush(Exercise entity) : Exercise
+    // getById(Long id) : Exercise (lazy-loaded)
 }

@@ -1,0 +1,126 @@
+
+services:
+  #consul:
+  #  image: hashicorp/consul
+  #  container_name: consul
+  #  ports:
+  #    - "8500:8500"
+  #    - "8600:8600"
+  #  command: "agent -dev -node=cards2025 -bootstrap -ui -client=0.0.0.0"
+  #  networks:
+  #    - micro2025
+
+  postgresexercise:
+    image: postgres:15
+    container_name: postgresexercise
+    environment:
+      - "POSTGRES_USER=serviceuser"
+      - "POSTGRES_PASSWORD=servicepwd"
+      - "POSTGRES_DB=exercisedb"
+    ports:
+      - "5433:5432"
+    volumes:
+      - exercise_data:/var/lib/postgresql/data
+    networks:
+      - ACE-network
+
+  postgresworkout:
+    image: postgres:15
+    container_name: postgresworkout
+    environment:
+      - "POSTGRES_USER=serviceuser"
+      - "POSTGRES_PASSWORD=servicepwd"
+      - "POSTGRES_DB=workoutdb"
+    ports:
+      - "5432:5432"
+    volumes:
+      - workout_data:/var/lib/postgresql/data
+    networks:
+      - ACE-network
+
+  # rabbitmq:
+  #   image: rabbitmq:4-management
+  #   container_name: rabbitmq
+  #   ports:
+  #     - "5672:5672"
+  #     - "15672:15672"
+  #   networks:
+  #     - micro2025
+
+  # gateway:
+  #   image: gateway:0.0.1-SNAPSHOT
+  #   container_name: gateway
+  #   environment:
+  #     - SPRING_PROFILE_ACTIVE=docker
+  #     - SPRING_CLOUD_CONSUL_HOST=consul
+  #   ports:
+  #     - "8100:8100"
+  #   depends_on:
+  #     - consul
+  #   networks:
+  #     - micro2025
+
+  exercise:
+    image: exercise:0.0.1
+    container_name: exerciseDocker
+    ports:
+      - "8001:8001"
+    depends_on:
+     # - consul
+     # - gateway
+     # - rabbitmq
+      - postgresexercise
+    networks:
+      - ACE-network
+
+  workout:
+    image: workout:0.0.1
+    container_name: workoutDocker
+    #environment:
+      #- SPRING_PROFILE_ACTIVE=docker
+      #- SPRING_CLOUD_CONSUL_HOST=consul
+    depends_on:
+      #- consul
+      - postgresworkout
+    ports:
+      - "8002:8002"
+    networks:
+      - ACE-network
+
+  #automaplayer:
+  #  image: automaplayer:0.0.1-SNAPSHOT
+  #  build: ./automaplayer
+  #  ports:
+  #    - "8003:8003"
+  #  depends_on:
+  #    - consul
+  #  networks:
+  #    - ACE-network
+
+  #resolver:
+  #  image: resolver:0.0.1-SNAPSHOT
+  #  build: ./resolver
+  #  depends_on:
+  #    - consul
+  #    - rabbitmq
+  #    - postgresresolver
+  #  ports:
+  #    - "8006:8006"
+  #  networks:
+  #    - ACE-network
+
+  frontend:
+    image: frontend:dev
+    ports:
+      - "5173:5176"
+    networks:
+      - ACE-network
+
+
+networks:
+  ACE-network:
+    driver: bridge
+
+volumes:
+  exercise_data:
+  workout_data:

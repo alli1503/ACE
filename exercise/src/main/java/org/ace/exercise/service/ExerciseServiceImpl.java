@@ -5,7 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 //import org.ace.exercise.repository.ExerciseRepository;
 import org.ace.exercise.model.Exercise;
+import org.ace.exercise.repository.ExerciseRepository;
 import org.ace.exercise.service.ExerciseService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +22,8 @@ import java.util.List;
 public class ExerciseServiceImpl implements ExerciseService {
 
 
-
+    @Autowired
+    private ExerciseRepository exerciseRepository;
     private final List<Exercise> testList = new ArrayList<>();
 
     public ExerciseServiceImpl() {
@@ -38,7 +41,10 @@ public class ExerciseServiceImpl implements ExerciseService {
             e.printStackTrace();
         }
     }
-
+    @Override
+    public List<Exercise> findAll(){
+        return exerciseRepository.findAll();
+    };
     @Override
     public List<Exercise> getAll(){
 
