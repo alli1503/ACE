@@ -8,6 +8,7 @@ import java.util.List;
 
 @Entity
 public class Workout {
+    //think ok
     @Id
     @GeneratedValue
     private Long id;
@@ -33,9 +34,6 @@ public class Workout {
         return sessions;
     }
 
-    public void setDays(List<WorkoutSession> days) {
-        this.sessions = days;
-    }
 
     public Long getId() {
         return id;
