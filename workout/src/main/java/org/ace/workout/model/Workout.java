@@ -2,11 +2,19 @@ package org.ace.workout.model;
 
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Workout {
     //think ok
     @Id
@@ -16,46 +24,14 @@ public class Workout {
     private String goal;
     @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
     private List<WorkoutSession> sessions = new ArrayList<>();
-    public Workout(){
 
-    }
-
-    public Workout(Long id, String name, String goal) {
-        this.id = id;
+    public Workout(String name, String goal, List<WorkoutSession> sessions) {
         this.name = name;
         this.goal = goal;
+        this.sessions = sessions;
     }
-
     public void addSessions(WorkoutSession day) {
         sessions.add(day);
     }
 
-    public List<WorkoutSession> getSessions() {
-        return sessions;
-    }
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getGoal() {
-        return goal;
-    }
-
-    public void setGoal(String goal) {
-        this.goal = goal;
-    }
 }

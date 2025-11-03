@@ -27,12 +27,4 @@ public class AmqpConfig {
         return new Jackson2JsonMessageConverter();
     }
 
-/*
-    @Bean
-    public RabbitListenerConfigurer rabbitListenerConfigurer(
-            final Jackson2JsonMessageConverter messageConverter) {
-        return (c) -> c.setMessageHandlerMethodFactory((MessageHandlerMethodFactory) messageConverter);
-    }
-
- */
 }

@@ -5,8 +5,7 @@ import org.ace.workout.dto.ExerciseDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -40,5 +39,32 @@ public class ExerciseClient {
         return responseEntity1.getBody();
     }
 
+    public ExerciseDto getExercise(Long exerciseId) {
+            return restTemplate.getForObject(
+                    url + "/" + exerciseId,
+                    ExerciseDto.class,
+                    exerciseId
+            );
+    }
 
+/*
+* HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<Round> entity = new HttpEntity<>(round, headers);
+
+        ResponseEntity<Round> response = restTemplate.exchange(
+                url + "/playCards",
+                HttpMethod.POST,
+                entity,
+                new ParameterizedTypeReference<Round>(){}
+        );
+
+        Round responseRound = response.getBody();
+
+        round.setAutomaCard(responseRound.getAutomaCard());
+        round.setAutomaBid(responseRound.getAutomaBid());
+
+
+        return round;*/
 }

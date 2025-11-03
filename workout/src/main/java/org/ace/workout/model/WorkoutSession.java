@@ -1,12 +1,20 @@
 package org.ace.workout.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class WorkoutSession {
     @Id
     @GeneratedValue
@@ -20,45 +28,14 @@ public class WorkoutSession {
     @OneToMany(mappedBy = "workoutSession", cascade = CascadeType.ALL)
     private List<ExerciseStats> exercises = new ArrayList<>();
 
-    public WorkoutSession() {}
-
-    public WorkoutSession(Long id, String day, String sessionType, Workout workout, List<ExerciseStats> exercises) {
-        this.id = id;
+    public WorkoutSession(String day, String sessionType, Workout workout, List<ExerciseStats> exercises) {
         this.day = day;
         this.sessionType = sessionType;
         this.workout = workout;
         this.exercises = exercises;
     }
-
     public void addExercise(ExerciseStats stats) {
         exercises.add(stats);
     }
 
-    public List<ExerciseStats> getAllExercises() {
-        return exercises;
-    }
-
-    public void setAllExercises(List<ExerciseStats> exercises) {
-        this.exercises = exercises;
-    }
-
-    public void setWorkout(Workout workout) {
-        this.workout = workout;
-    }
-
-    public String getDay() {
-        return day;
-    }
-
-    public void setDay(String dayName) {
-        this.day = dayName;
-    }
-
-    public String getSessionType() {
-        return sessionType;
-    }
-
-    public void setSessionType(String sessionType) {
-        this.sessionType = sessionType;
-    }
 }

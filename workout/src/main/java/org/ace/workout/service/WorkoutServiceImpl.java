@@ -3,6 +3,9 @@ package org.ace.workout.service;
 import jakarta.annotation.PostConstruct;
 import org.ace.workout.clients.ExerciseClient;
 import org.ace.workout.dto.ExerciseDto;
+import org.ace.workout.dto.SessionDto;
+import org.ace.workout.dto.StatsDto;
+import org.ace.workout.dto.WorkoutDto;
 import org.ace.workout.model.ExerciseStats;
 import org.ace.workout.model.Workout;
 import org.ace.workout.model.WorkoutSession;
@@ -12,6 +15,7 @@ import org.ace.workout.repository.WorkoutSessionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -28,6 +32,8 @@ public class WorkoutServiceImpl implements WorkoutService {
 
     @Autowired
     private ExerciseStatsRepository statsRepository;
+    @Autowired
+    private ExerciseStatsRepository exerciseStatsRepository;
 
     @Autowired
     public WorkoutServiceImpl(ExerciseClient exerciseClient) {
@@ -54,6 +60,21 @@ public class WorkoutServiceImpl implements WorkoutService {
     }
 
     @Override
+    public Workout saveWorkout(WorkoutDto workoutDto) {
+        List<WorkoutSession> sessions = new ArrayList<>();
+        List<Long> sessionIds = workoutDto.getSessionIds();
+        for (Long sessionId : sessionIds) {
+            WorkoutSession session = findSessionById(sessionId);
+            sessions.add(session);
+        }
+        return workoutRepository.save(new Workout(
+                workoutDto.getName(),
+                workoutDto.getGoal(),
+                sessions
+        ));
+    }
+
+    @Override
     public List<Workout> saveAllWorkouts(List<Workout> workouts) {
         return workoutRepository.saveAll(workouts);
     }
@@ -70,41 +91,95 @@ public class WorkoutServiceImpl implements WorkoutService {
 
     // -------------------- WorkoutSession --------------------
     @Override
-    public List<WorkoutSession> findAllSessions() { return null; }
+    public List<WorkoutSession> findAllSessions() {
+        return sessionRepository.findAll();
+    }
 
     @Override
-    public WorkoutSession findSessionById(Long id) { return null; }
+    public WorkoutSession findSessionById(Long id) {
+        return sessionRepository.findById(id).orElse(null);
+    }
 
     @Override
-    public WorkoutSession saveSession(WorkoutSession session) { return null; }
+    public WorkoutSession saveSession(WorkoutSession session) {
+        return sessionRepository.save(session);
+    }
 
     @Override
-    public List<WorkoutSession> saveAllSessions(List<WorkoutSession> sessions) { return null; }
+    public WorkoutSession saveSession(SessionDto sessionDto) {
+        Workout workout = findWorkoutById(sessionDto.getWorkoutId());
+        List<ExerciseStats> exerciseStats = new ArrayList<>();
+        List<Long> exerciseIds = sessionDto.getExerciseIds();
+        for (Long exerciseId : exerciseIds) {
+            ExerciseStats stats = findExerciseStatsById(exerciseId);
+            exerciseStats.add(stats);
+        }
+        return sessionRepository.save(new WorkoutSession(
+                sessionDto.getDay(),
+                sessionDto.getSessionType(),
+                workout,
+                exerciseStats
+        ));
+    }
 
     @Override
-    public void deleteSessionById(Long id) {}
+    public List<WorkoutSession> saveAllSessions(List<WorkoutSession> sessions) {
+        return sessionRepository.saveAll(sessions); }
 
     @Override
-    public void deleteAllSessions() {}
+    public void deleteSessionById(Long id) {
+        workoutRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAllSessions() {
+        workoutRepository.deleteAll();
+    }
 
     // -------------------- ExerciseStats --------------------
     @Override
-    public List<ExerciseStats> findAllExerciseStats() { return null; }
+    public List<ExerciseStats> findAllExerciseStats() {
+        return statsRepository.findAll();
+    }
 
     @Override
-    public ExerciseStats findExerciseStatsById(Long id) { return null; }
+    public ExerciseStats findExerciseStatsById(Long id) {
+        return statsRepository.findById(id).orElse(null);
+    }
 
     @Override
-    public ExerciseStats saveExerciseStats(ExerciseStats stats) { return null; }
+    public ExerciseStats saveExerciseStats(ExerciseStats stats) {
+        return statsRepository.save(stats);
+    }
+    @Override
+    public ExerciseStats saveExerciseStats(StatsDto statsDto) {
+        ExerciseDto exercise = exerciseClient.getExercise(statsDto.getExerciseId());
+        WorkoutSession session = findSessionById(statsDto.getSessionId());
+        return exerciseStatsRepository.save(new ExerciseStats(
+                exercise.getId(),
+                statsDto.getMinutes(),
+                statsDto.getMinutes(),
+                statsDto.getReps(),
+                statsDto.getSets(),
+                session
+        ));
+    }
+
 
     @Override
-    public List<ExerciseStats> saveAllExerciseStats(List<ExerciseStats> statsList) { return null; }
+    public List<ExerciseStats> saveAllExerciseStats(List<ExerciseStats> statsList) {
+        return statsRepository.saveAll(statsList);
+    }
 
     @Override
-    public void deleteExerciseStatsById(Long id) {}
+    public void deleteExerciseStatsById(Long id) {
+        statsRepository.deleteById(id);
+    }
 
     @Override
-    public void deleteAllExerciseStats() {}
+    public void deleteAllExerciseStats() {
+        statsRepository.deleteAll();
+    }
 
     /*
     @PostConstruct
