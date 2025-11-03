@@ -61,4 +61,8 @@ public class WorkoutSession {
     public void setSessionType(String sessionType) {
         this.sessionType = sessionType;
     }
+
+    public Workout getWorkout() {
+        return workout;
+    }
 }

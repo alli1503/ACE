@@ -53,5 +53,10 @@ public class ExerciseServiceImpl implements ExerciseService {
 
     }
 
+    @Override
+    public Exercise addExercise(Exercise exercise){
+        return exerciseRepository.save(exercise);
+    }
+
 
 }

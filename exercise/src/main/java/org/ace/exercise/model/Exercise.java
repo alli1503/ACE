@@ -1,6 +1,7 @@
 package org.ace.exercise.model;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -10,7 +11,9 @@ public class Exercise {
     @Id
     @GeneratedValue
     private Long Id;
+    @JsonProperty("name")
     private String Name;
+    @JsonProperty("description")
     private String Description;
 
     public Exercise(Long id, String name, String description) {

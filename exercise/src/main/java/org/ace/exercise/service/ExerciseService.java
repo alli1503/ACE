@@ -11,7 +11,7 @@ public interface ExerciseService {
 
     public List<Exercise> findAll();
     public List<Exercise> getAll();
-
+    public Exercise addExercise(Exercise exercise);
 
 
 }
