@@ -1,6 +1,7 @@
 package org.ace.exercise.controller;
 
 import org.ace.exercise.model.Exercise;
+import org.ace.exercise.model.ExerciseDto;
 import org.ace.exercise.service.ExerciseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -25,10 +26,15 @@ public class ExerciseController {
         List<Exercise> exercises = exerciseService.findAll();
         return new ResponseEntity<>(exercises, HttpStatus.OK);
     }
+    @GetMapping("/{exerciseId}")
+    public ResponseEntity<Exercise> getExerciseById(@PathVariable Long exerciseId) {
+        Exercise exercise = exerciseService.findById(exerciseId);
+        return ResponseEntity.ok(exercise);
+    }
 
     @PostMapping
-    public ResponseEntity<Exercise> addExercise(@RequestBody Exercise exercise ) {
-        return ResponseEntity.ok(exerciseService.addExercise(exercise));
+    public ResponseEntity<Exercise> addExercise(@RequestBody ExerciseDto exerciseDto ) {
+        return ResponseEntity.ok(exerciseService.addExercise(exerciseDto));
 
     }
 }

@@ -5,47 +5,28 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Exercise {
     @Id
     @GeneratedValue
-    private Long Id;
+    private Long id;
     @JsonProperty("name")
-    private String Name;
+    private String name;
     @JsonProperty("description")
-    private String Description;
+    private String description;
 
-    public Exercise(Long id, String name, String description) {
-        Id = id;
-        Name = name;
-        Description = description;
+    public Exercise(String name, String description) {
+        this.name = name;
+        this.description = description;
     }
 
-    public Exercise() {
-    }
-
-    public Long getId() {
-        return Id;
-    }
-
-    public void setId(Long id) {
-        Id = id;
-    }
-
-    public String getName() {
-        return Name;
-    }
-
-    public void setName(String name) {
-        Name = name;
-    }
-
-    public String getDescription() {
-        return Description;
-    }
-
-    public void setDescription(String description) {
-        Description = description;
-    }
 }

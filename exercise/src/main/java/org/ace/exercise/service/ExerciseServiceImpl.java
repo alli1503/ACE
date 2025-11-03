@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 //import org.ace.exercise.repository.ExerciseRepository;
 import org.ace.exercise.model.Exercise;
+import org.ace.exercise.model.ExerciseDto;
 import org.ace.exercise.repository.ExerciseRepository;
 import org.ace.exercise.service.ExerciseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Slf4j //adds logger
 @Service
@@ -52,10 +54,18 @@ public class ExerciseServiceImpl implements ExerciseService {
         return testList;
 
     }
-
+    @Override
+    public Exercise findById(Long id) {
+        return exerciseRepository.findById(id).orElse(null);
+    }
     @Override
     public Exercise addExercise(Exercise exercise){
         return exerciseRepository.save(exercise);
+    }
+
+    @Override
+    public Exercise addExercise(ExerciseDto exerciseDto){
+        return exerciseRepository.save(new Exercise(exerciseDto.getName(), exerciseDto.getDescription()));
     }
 
 
