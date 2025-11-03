@@ -27,6 +27,12 @@ public class TrackerController {
         return new ResponseEntity<>(trackers, HttpStatus.OK);
     }
 
+    @GetMapping("/{userId}")
+    public ResponseEntity<List<Tracker>> getTrackersByUser(@PathVariable("userId") String userId) {
+        return ResponseEntity.ok(trackerService.findTrackersByUser(Integer.parseInt(userId)));
+
+    }
+
     @PostMapping
     public ResponseEntity<Tracker> createTracker(@RequestBody Tracker tracker) {
         return new ResponseEntity<>(trackerService.addTracker(tracker), HttpStatus.CREATED);

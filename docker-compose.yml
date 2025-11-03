@@ -87,6 +87,20 @@ services:
     networks:
       - ACE-network
 
+  tracker:
+    image: tracker:0.0.1
+    container_name: trackerDocker
+      #environment:
+      #- SPRING_PROFILE_ACTIVE=docker
+    #- SPRING_CLOUD_CONSUL_HOST=consul
+    depends_on:
+      #- consul
+      - exercise
+    ports:
+      - "8003:8003"
+    networks:
+      - ACE-network
+
   #automaplayer:
   #  image: automaplayer:0.0.1-SNAPSHOT
   #  build: ./automaplayer

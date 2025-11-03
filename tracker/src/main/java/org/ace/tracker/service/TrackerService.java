@@ -9,4 +9,6 @@ public interface TrackerService {
     public List<Tracker> getAll();
 
     public Tracker addTracker(Tracker tracker);
+
+    public List<Tracker> findTrackersByUser(int userId);
 }

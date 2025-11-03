@@ -1,15 +1,15 @@
-package org.ace.tracker.model;
+package org.ace.tracker.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Session {
-    private int id;
-    private String name;
-
+public class ExerciseDto {
+    private Long Id;
+    private String Name;
 }
