@@ -3,6 +3,7 @@ package org.ace.tracker.service;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.ace.tracker.eventdriven.ProgressPublisher;
+import org.ace.tracker.model.Session;
 import org.ace.tracker.model.Tracker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,15 +25,15 @@ public class TrackerServiceImpl implements TrackerService {
     @PostConstruct
     public void init() {
         try {
+            Session session = new Session(1, "Workout");
             for (int i = 0; i < 5; i++) {
-                Instant start = Instant.now();
                 trackers.add(new Tracker(
                         (long) i,
                         1,
+                        session,
                         LocalDate.now(),
-                        start,
-                        Instant.now(),
-                        Duration.between(start, Instant.now())
+                        30
+
                 ));
             }
         }catch (Exception e) {
