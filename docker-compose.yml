@@ -61,7 +61,7 @@ services:
   #     - micro2025
 
   exercise:
-    image: exercise:0.0.1
+    build: ./exercise
     container_name: exerciseDocker
     ports:
       - "8001:8001"
@@ -76,7 +76,7 @@ services:
       - ACE-network
 
   workout:
-    image: workout:0.0.1
+    build: ./workout
     container_name: workoutDocker
     #environment:
       #- SPRING_PROFILE_ACTIVE=docker
@@ -92,7 +92,7 @@ services:
       - ACE-network
 
   tracker:
-    image: tracker:0.0.1
+    build: ./tracker
     container_name: trackerDocker
       #environment:
       #- SPRING_PROFILE_ACTIVE=docker
@@ -105,7 +105,7 @@ services:
       - ACE-network
 
   progress:
-    image: progress:0.0.1
+    build: ./progress
     container_name: progressDocker
     depends_on:
       - rabbitmq
@@ -138,6 +138,7 @@ services:
 
   frontend:
     image: frontend:dev
+    build: ./frontend
     ports:
       - "5173:5176"
     networks:
