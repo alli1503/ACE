@@ -49,6 +49,28 @@ public class WorkoutServiceImpl implements WorkoutService {
         return workoutRepository.findAll();
     }
 
+    /*
+    *         return workouts.stream().map(w -> new Workout(
+                w.getId(),
+                w.getName(),
+                w.getGoal(),
+                w.getSessions().stream()
+                        .map(s -> new WorkoutSession(
+                                s.getId(),
+                                s.getDay(),
+                                s.getSessionType(),
+                                s.getExercises().stream()
+                                        .map(e -> new ExerciseStats(
+                                                e.getId(),
+                                                e.getExerciseId(),
+                                                e.getMinutes(),
+                                                e.getKg(),
+                                                e.getSets(),
+                                                e.getReps()))
+                                        .toList()
+                        ))
+                        .toList()
+        )).toList();*/
     @Override
     public Workout findWorkoutById(Long id) {
         return workoutRepository.findById(id).orElse(null);

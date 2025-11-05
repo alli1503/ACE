@@ -1,6 +1,9 @@
 package org.ace.workout.model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +25,9 @@ public class Workout {
     private Long id;
     private String name;
     private String goal;
-    @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "workout", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JsonManagedReference
+    //@JsonIgnoreProperties("workout")
     private List<WorkoutSession> sessions = new ArrayList<>();
 
     public Workout(String name, String goal, List<WorkoutSession> sessions) {

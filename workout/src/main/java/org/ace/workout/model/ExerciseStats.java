@@ -1,5 +1,6 @@
 package org.ace.workout.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -26,6 +27,7 @@ public class ExerciseStats {
 
     @ManyToOne
     @JoinColumn(name = "workout_session_id")
+    @JsonBackReference
     private WorkoutSession workoutSession; //for jpa to map it to workoutsession
 
     public ExerciseStats(Long exerciseId, int minutes, double kg, int sets, int reps, WorkoutSession workoutSession) {
@@ -35,5 +37,22 @@ public class ExerciseStats {
         this.sets = sets;
         this.reps = reps;
         this.workoutSession = workoutSession;
+    }
+
+    public ExerciseStats(Long exerciseId, int minutes, double kg, int sets, int reps) {
+        this.exerciseId = exerciseId;
+        this.minutes = minutes;
+        this.kg = kg;
+        this.sets = sets;
+        this.reps = reps;
+    }
+
+    public ExerciseStats(Long id, Long exerciseId, int minutes, double kg, int sets, int reps) {
+        this.id = id;
+        this.exerciseId = exerciseId;
+        this.minutes = minutes;
+        this.kg = kg;
+        this.sets = sets;
+        this.reps = reps;
     }
 }
