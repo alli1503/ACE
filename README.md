@@ -1,4 +1,11 @@
 # ACE
+
+How to start:
+
+docker compose build
+
+docker compose up -d
+
 Overview of the project 
 
 We are developing a workout and fitness tracking application designed for users who want to track and improve their training routines. 
