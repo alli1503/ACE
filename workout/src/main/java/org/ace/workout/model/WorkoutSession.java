@@ -15,10 +15,6 @@ import java.util.HashMap;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 public class WorkoutSession {
     @Id
     @GeneratedValue
@@ -59,4 +55,46 @@ public class WorkoutSession {
         exercises.add(stats);
     }
 
+    public WorkoutSession() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getDay() {
+        return day;
+    }
+
+    public void setDay(String day) {
+        this.day = day;
+    }
+
+    public String getSessionType() {
+        return sessionType;
+    }
+
+    public void setSessionType(String sessionType) {
+        this.sessionType = sessionType;
+    }
+
+    public Workout getWorkout() {
+        return workout;
+    }
+
+    public void setWorkout(Workout workout) {
+        this.workout = workout;
+    }
+
+    public List<ExerciseStats> getExercises() {
+        return exercises;
+    }
+
+    public void setExercises(List<ExerciseStats> exercises) {
+        this.exercises = exercises;
+    }
 }

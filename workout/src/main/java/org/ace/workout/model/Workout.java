@@ -14,10 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 public class Workout {
     //think ok
     @Id
@@ -39,4 +35,38 @@ public class Workout {
         sessions.add(day);
     }
 
+    public Workout() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getGoal() {
+        return goal;
+    }
+
+    public void setGoal(String goal) {
+        this.goal = goal;
+    }
+
+    public List<WorkoutSession> getSessions() {
+        return sessions;
+    }
+
+    public void setSessions(List<WorkoutSession> sessions) {
+        this.sessions = sessions;
+    }
 }
