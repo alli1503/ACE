@@ -9,10 +9,10 @@ import lombok.Setter;
 
 
 @Entity
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
+//@Getter
+//@Setter
+//@AllArgsConstructor
+//@NoArgsConstructor
 public class ExerciseStats {
 
     @Id
@@ -54,5 +54,64 @@ public class ExerciseStats {
         this.kg = kg;
         this.sets = sets;
         this.reps = reps;
+    }
+
+    public ExerciseStats() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getExerciseId() {
+        return exerciseId;
+    }
+
+    public void setExerciseId(Long exerciseId) {
+        this.exerciseId = exerciseId;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public void setMinutes(int minutes) {
+        this.minutes = minutes;
+    }
+
+    public double getKg() {
+        return kg;
+    }
+
+    public void setKg(double kg) {
+        this.kg = kg;
+    }
+
+    public int getSets() {
+        return sets;
+    }
+
+    public void setSets(int sets) {
+        this.sets = sets;
+    }
+
+    public int getReps() {
+        return reps;
+    }
+
+    public void setReps(int reps) {
+        this.reps = reps;
+    }
+
+    public WorkoutSession getWorkoutSession() {
+        return workoutSession;
+    }
+
+    public void setWorkoutSession(WorkoutSession workoutSession) {
+        this.workoutSession = workoutSession;
     }
 }
