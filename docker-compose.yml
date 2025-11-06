@@ -156,6 +156,9 @@ services:
     build: ./frontend
     ports:
       - "5173:5176"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
     networks:
       - ACE-network
 

@@ -33,7 +33,7 @@ export default function Programs() {
                         <p>Goal: {workout.goal}</p>
 
                         {workout.sessions?.map(session => (
-                            <div key={session.sessionType} className="workout-day">
+                            <div key={session.sessionType} className="workout-day-card" onClick={() => console.log(`Go to ${session.sessionType} page`)}>
                                 <h3>{session.sessionType}</h3>
                                 <div className="workout-grid">
                                     {session.exercises?.map(stat => (

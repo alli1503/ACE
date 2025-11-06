@@ -137,6 +137,24 @@ input {
     margin-bottom: 20px;
 }
 
+.workout-day-card {
+    width: 100%;
+    background-color: rgba(30, 31, 34, 0.7);
+    border: 1px solid #1e1f22;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px 0;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.workout-day-card:hover {
+    background-color: #1e1f22;
+    transform: scale(1.02);
+}
+
 .workout-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* 2 columns */

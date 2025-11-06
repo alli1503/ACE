@@ -43,14 +43,15 @@ export default function LogWorkout() {
 
         const newEntry = {
             id: Date.now(),
-            name: selectedExercise,
+            exerciseId: selectedExercise.id,
+            name: selectedExercise.name,
             sets,
             reps, weight
         };
 
         setLoggedExercises([...loggedExercises, newEntry]);
 
-        setSelectedExercise("");
+        setSelectedExercise(null);
         setSets("");
         setReps("");
         setWeight("");
@@ -68,21 +69,84 @@ export default function LogWorkout() {
         setWorkoutName(name);
     }
 
-    const handleEndWorkout = () => {
+    const handleEndWorkout = async () => {
         const now = Date.now();
         setWorkoutStarted(false);
         setEndTime(now);
 
-        const duration = Math.floor((now - startTime) / 1000);
+        const duration = Math.floor((now - startTime) / 60000);
+        const day = new Date(now).toLocaleString("en-US", { weekday: "long" });
 
-        //tests
-        console.log("start time:", new Date(startTime).toLocaleTimeString());
-        console.log("end time: ", new Date(now).toLocaleTimeString());
-        console.log("duration", duration);
-        console.log(loggedExercises);
+        try {
+            console.log("START POSTING WORKOUT");
 
-        //SHOULD SEND TO BACKEND LATER
-        setLoggedExercises([]);
+            // create workout
+            console.log("creating workout...");
+            const workoutRes = await fetch("http://localhost:8002/api/workout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: workoutName,
+                    goal: "Custom logged workout",
+                    sessionIds: [],
+                }),
+            });
+            const workoutText = await workoutRes.text();
+            console.log("workout response:", workoutRes.status, workoutText);
+
+            if (!workoutRes.ok) throw new Error(`Workout failed: ${workoutText}`);
+
+            const workout = JSON.parse(workoutText);
+            const workoutId = workout.id;
+            console.log("workout created with id:", workoutId);
+
+            // create Session
+            console.log("creating session...");
+            const sessionRes = await fetch("http://localhost:8002/api/session", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    day,
+                    sessionType: "Custom session",
+                    workoutId,
+                    exerciseIds: []
+                }),
+            });
+            const sessionText = await sessionRes.text();
+            console.log("session response:", sessionRes.status, sessionText);
+
+            if (!sessionRes.ok) throw new Error(`Session failed: ${sessionText}`);
+
+            const session = JSON.parse(sessionText);
+            const sessionId = session.id;
+            console.log("session created with id:", sessionId);
+
+            // create stats
+            console.log("creating stats for each exercise...");
+            const statPromises = loggedExercises.map(async (ex) => {
+                const res = await fetch("http://localhost:8002/api/stats", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        exerciseId: ex.exerciseId,
+                        sessionId,
+                        minutes: duration,
+                        kg: parseFloat(ex.weight),
+                        sets: parseInt(ex.sets),
+                        reps: parseInt(ex.reps),
+                    }),
+                });
+                const txt = await res.text();
+                console.log(`Stat response for ${ex.name}:`, res.status, txt);
+                if (!res.ok) throw new Error(`Stats failed for ${ex.name}: ${txt}`);
+            });
+            await Promise.all(statPromises);
+
+            alert("Workout successfully logged!");
+            setLoggedExercises([]);
+        } catch (err) {
+            console.error("Error posting workout:", err);
+        }
     };
 
     const formatTime = (seconds) => {
@@ -136,13 +200,16 @@ export default function LogWorkout() {
                     <div className="add-exercise-form">
                         <select
                             className="select-container"
-                            value={selectedExercise}
-                            onChange={(e) => setSelectedExercise(e.target.value)}
+                            value={selectedExercise?.id || ""}
+                            onChange={(e) => {
+                                const exercise = exercises.find(ex => ex.id === parseInt(e.target.value));
+                                setSelectedExercise(exercise);
+                            }}
                         >
                             <option value="">Select exercise</option>
                             {exercises.length > 0 ? (
                                 exercises.map((exercise) => (
-                                    <option key={exercise.id} value={exercise.name}>
+                                    <option key={exercise.id} value={exercise.id}>
                                         {exercise.name}
                                     </option>
                                 ))
