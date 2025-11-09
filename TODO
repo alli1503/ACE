@@ -48,7 +48,8 @@ Frontend
 
 For later:
 [ ] database -> exercise DB, workout DB, Tracking DB, recorder DB,  user DB (postgreSQL?)
-[ ] consul
-[ ] gateway
+[X] consul
+[ ] gateway version 1 (no user, login nor security)  
+[ ] fateway version 2 (keycloak, jwt, required users in database, and allows for loggin)
 [ ] cucumber
 …
