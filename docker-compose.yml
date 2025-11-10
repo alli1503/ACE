@@ -47,6 +47,20 @@ services:
     networks:
       - ACE-network
 
+  postgresprogress:
+    image: postgres:15
+    container_name: postgresprogress
+    environment:
+      - "POSTGRES_USER=serviceuser"
+      - "POSTGRES_PASSWORD=servicepwd"
+      - "POSTGRES_DB=progressdb"
+    ports:
+      - "5434:5432"
+    volumes:
+      - progress_data:/var/lib/postgresql/data
+    networks:
+      - ACE-network
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
@@ -124,6 +138,7 @@ services:
     depends_on:
       - rabbitmq
       - consul
+      - postgresprogress
     ports:
       - "8006:8006"
     networks:
@@ -170,3 +185,4 @@ networks:
 volumes:
   exercise_data:
   workout_data:
+  progress_data:

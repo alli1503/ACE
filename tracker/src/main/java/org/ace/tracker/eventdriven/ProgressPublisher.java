@@ -22,19 +22,56 @@ public class ProgressPublisher {
         this.amqpTemplate = amqpTemplate;
         this.exchangeName = exchangeName;
     }
-/*
-    public void publishEventString(final String message) {
+
+    /*
+        public void publishEventString(final String message) {
+            String routingKey = "tracker.event";
+
+            log.info("Publishing message to rabbitmq: {}", message);
+
+            amqpTemplate.convertAndSend(exchangeName, routingKey, message);
+        }
+
+
+     */
+    public void publishEventUpdate(Tracker tracker) {
         String routingKey = "tracker.event";
 
-        log.info("Publishing message to rabbitmq: {}", message);
+        Map<String, Object> sessionMap = new HashMap<>();
+        sessionMap.put("id", tracker.getSession().getId());
+        sessionMap.put("day", tracker.getSession().getDay());
+        sessionMap.put("sessionType", tracker.getSession().getSessionType());
 
-        amqpTemplate.convertAndSend(exchangeName, routingKey, message);
+        //build exercises list
+        var exerciseList = tracker.getSession().getExercises().stream().map(exerciseStat -> {
+            Map<String, Object> exerciseMap = new HashMap<>();
+            Map<String, Object> exerciseDetails = new HashMap<>();
+
+            exerciseDetails.put("id", exerciseStat.getExercise().getId());
+            exerciseDetails.put("name", exerciseStat.getExercise().getName());
+
+            exerciseMap.put("exercise", exerciseDetails);
+            exerciseMap.put("kg", exerciseStat.getKg());
+            exerciseMap.put("sets", exerciseStat.getSets());
+            exerciseMap.put("reps", exerciseStat.getReps());
+            return exerciseMap;
+        }).toList();
+
+        sessionMap.put("exercises", exerciseList);
+
+        Map<String, Object> progressEvent = Map.of(
+                "userId", tracker.getUserId(),
+                "session", sessionMap,
+                "date", tracker.getDate().toString(),
+                "duration", tracker.getDuration()
+        );
+
+        amqpTemplate.convertAndSend(exchangeName, routingKey, progressEvent);
+        log.info("progress event sent: {}", progressEvent);
     }
 
 
- */
-    public void publishEventUpdate(Tracker tracker) {
-        String routingKey = "tracker.event";
+        /*String routingKey = "tracker.event";
 
         Map<String, Object> progress = Map.of(
                 "userId", tracker.getUserId(),
@@ -45,6 +82,5 @@ public class ProgressPublisher {
 
         amqpTemplate.convertAndSend(exchangeName, routingKey, progress);
 
-        System.out.println("Progress sent" + progress);
-    }
+        System.out.println("Progress sent" + progress);*/
 }
