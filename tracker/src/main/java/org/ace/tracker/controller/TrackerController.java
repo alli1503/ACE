@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/tracker")
-@CrossOrigin(origins = "http://localhost:5176")
 public class TrackerController {
 
     private final TrackerService trackerService;
