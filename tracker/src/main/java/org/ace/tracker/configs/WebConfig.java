@@ -1,3 +1,4 @@
+/*    dette legger til cors en extra gang i header, og messer med gateway.
 package org.ace.tracker.configs;
 
 import org.springframework.context.annotation.Bean;
@@ -20,3 +21,6 @@ public class WebConfig {
         };
     }
 }
+*/
+
+
