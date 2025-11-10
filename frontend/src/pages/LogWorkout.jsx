@@ -18,7 +18,7 @@ export default function LogWorkout() {
     useEffect(() => {
         const fetchExercises = async () => {
             try {
-                const res = await fetch("http://localhost:8001/api/exercise");
+                const res = await fetch("http://localhost:8100/api/exercise");
                 const data = await res.json();
                 setExercises(data);
             } catch (err) {
@@ -82,7 +82,7 @@ export default function LogWorkout() {
 
             // create workout
             console.log("creating workout...");
-            const workoutRes = await fetch("http://localhost:8002/api/workout", {
+            const workoutRes = await fetch("http://localhost:8100/api/workout", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -102,7 +102,7 @@ export default function LogWorkout() {
 
             // create Session
             console.log("creating session...");
-            const sessionRes = await fetch("http://localhost:8002/api/session", {
+            const sessionRes = await fetch("http://localhost:8100/api/session", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -124,7 +124,7 @@ export default function LogWorkout() {
             // create stats
             console.log("creating stats for each exercise...");
             const statPromises = loggedExercises.map(async (ex) => {
-                const res = await fetch("http://localhost:8002/api/stats", {
+                const res = await fetch("http://localhost:8100/api/stats", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({

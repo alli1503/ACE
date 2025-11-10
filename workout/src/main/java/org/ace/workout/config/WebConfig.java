@@ -1,3 +1,4 @@
+/*    dette legger til cors en extra gang i header, og messer med gateway.
 package org.ace.workout.config;
 
 import org.springframework.context.annotation.Bean;
@@ -20,3 +21,4 @@ public class WebConfig {
         };
     }
 }
+*/

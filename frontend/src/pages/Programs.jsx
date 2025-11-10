@@ -5,11 +5,11 @@ export default function Programs() {
     const [exerciseMap, setExerciseMap] = useState({});
 
     useEffect(() => {
-        fetch("http://localhost:8002/api/workout")
+        fetch("http://localhost:8100/api/workout")
             .then(res => res.json())
             .then(data => setWorkouts(data))
             .catch(err => console.error("Error fetching workout:", err));
-        fetch("http://localhost:8001/api/exercise")
+        fetch("http://localhost:8100/api/exercise")
             .then(res => res.json())
             .then(data => {
                 const map = {};
