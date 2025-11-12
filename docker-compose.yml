@@ -61,6 +61,20 @@ services:
     networks:
       - ACE-network
 
+  postgresuser:
+    image: postgres:15
+    container_name: postgresuser
+    environment:
+      - "POSTGRES_USER=serviceuser"
+      - "POSTGRES_PASSWORD=servicepwd"
+      - "POSTGRES_DB=userdb"
+    ports:
+      - "5435:5432"
+    volumes:
+      - user_data:/var/lib/postgresql/data
+    networks:
+     - ACE-network
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
@@ -148,6 +162,18 @@ services:
     networks:
       - ACE-network
 
+  user:
+    build: ./user
+    container_name: userDocker
+    depends_on:
+      #- consul
+      #- gateway
+      - postgresuser
+    ports:
+      - "8010:8010"
+    networks:
+      - ACE-network
+
   #automaplayer:
   #  image: automaplayer:0.0.1-SNAPSHOT
   #  build: ./automaplayer
@@ -190,3 +216,4 @@ volumes:
   exercise_data:
   workout_data:
   progress_data:
+  user_data:
