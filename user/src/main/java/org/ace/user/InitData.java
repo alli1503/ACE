@@ -25,7 +25,7 @@ public class InitData implements CommandLineRunner {
     public void run(String... args) {
         if (userRepository.count() == 0) {
             User user = new User();
-            user.setUsername("user");
+            user.setUsername("muscleman");
             user.setPassword(passwordEncoder.encode("password"));
             user.setRole("USER");
             userRepository.save(user);

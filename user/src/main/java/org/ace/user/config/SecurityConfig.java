@@ -6,9 +6,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -22,14 +24,6 @@ import java.util.List;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-    private final UserService userService;
-    //private final PasswordEncoder passwordEncoder;
-
-    @Autowired
-    public SecurityConfig(UserService userService) {
-        this.userService = userService;
-    }
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -39,14 +33,13 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
+                .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(c -> c.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/login").permitAll()
                         .anyRequest().authenticated()
                 )
-                .formLogin(form -> form.loginProcessingUrl("/api/auth/login"))
-                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.defaultSuccessUrl("/home", true).permitAll())
                 .logout(logout -> logout
                         .logoutSuccessUrl("/api/auth/logout").permitAll()
                         .deleteCookies("JSESSIONID")
@@ -54,25 +47,12 @@ public class SecurityConfig {
                 )
                 .build();
     }
-    /*
-    *                 .formLogin(form -> form
-                        .defaultSuccessUrl("/home", true)
-                        .permitAll()*/
-/*
+
     @Bean
     public DaoAuthenticationProvider authProvider(UserService userService, PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userService);
         authProvider.setPasswordEncoder(passwordEncoder);
         return authProvider;
-    }
-*/
-    @Bean
-    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-        PasswordEncoder encoder = passwordEncoder();
-        AuthenticationManagerBuilder builder =  http.getSharedObject(AuthenticationManagerBuilder.class);
-        builder.userDetailsService(userService).passwordEncoder(encoder);
-
-        return builder.build();
     }
 
     @Bean
@@ -80,8 +60,8 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of("http://localhost:5173"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        //configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-        //configuration.setAllowCredentials(true);
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;

@@ -9,7 +9,7 @@ export default function Navbar () {
                 <span className="logo-white">FITNESS</span>
             </div>
             <div className="nav-links">
-                <Link to="/">Home</Link>
+                <Link to="/home">Home</Link>
                 <Link to="/programs">Programs</Link>
                 <Link to="/log">Log Workout</Link>
                 <Link to="/progress">Progress</Link>

@@ -5,6 +5,7 @@ import Programs from "./pages/Programs";
 import LogWorkout from "./pages/LogWorkout";
 import Navbar from "./components/Navbar";
 import Progress from "./pages/Progress";
+import LogIn from "./pages/LogIn.jsx";
 
 export default function App() {
     return (
@@ -12,7 +13,8 @@ export default function App() {
             <Navbar />
             <main className="container">
                 <Routes>
-                    <Route path="/" element={<Home />} />
+                    <Route path="/" element={<LogIn />} />
+                    <Route path="/home" element={<Home />} />
                     <Route path="/programs" element={<Programs />} />
                     <Route path="/log" element={<LogWorkout />} />
                     <Route path="/progress" element={<Progress />} />
