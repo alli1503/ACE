@@ -33,7 +33,7 @@ export default function Home() {
         <div className="dashboard">
             <header className="dashboard-header">
                 <h1>Home</h1>
-                <p>Welcome Back, {user.username || "user"}!</p>
+                <p>Welcome Back, {user.username || "unauthorized guest"}!</p>
             </header>
 
             <main className="main-content">
