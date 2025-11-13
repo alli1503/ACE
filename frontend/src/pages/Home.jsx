@@ -17,7 +17,7 @@ export default function Home() {
 */
 
     useEffect(() => {
-        fetch("http://localhost:8010/api/auth/user", {
+        fetch("http://localhost:8100/api/auth/user", {
             credentials: "include",
             headers: { "Content-Type": "application/json" },
         })
