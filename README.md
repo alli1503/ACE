@@ -6,11 +6,18 @@ docker compose build
 
 docker compose up -d
 
+Login credentials:
+
+Username: muscleman
+
+Password: password
+
 Overview of the project 
 
 We are developing a workout and fitness tracking application designed for users who want to track and improve their training routines. 
 The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals.
 The application will be built using microservices, each responsible for a specific domain. That ensures scalability, modularity, and flexibility for future expansion. This way we can have independent development and deployment of features like workout tracking, user management, and program generation, making the system easier to maintain and extend over time. 
+
 
 Priority user stories:
 
@@ -19,6 +26,8 @@ As a user, I want premade workout programs I can follow so that it is easier to 
 As a user, I want to log my workouts so that I can track my progression at the gym.
 
 As a user, I want to create my own workout programs so that I can build a personalized training plan for myself.
+
+As a user, I want to see my previous workouts to keep track(?)
 
 Requirements
 
