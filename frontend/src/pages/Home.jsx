@@ -4,6 +4,7 @@ import {Link} from "react-router-dom";
 export default function Home() {
     const [user, setUser] = useState("");
 
+    /*
     useEffect(() => {
         fetch("http://localhost:8010/api/auth/user", {
             credentials: "include",
@@ -13,12 +14,26 @@ export default function Home() {
             .then(data => setUser(JSON.stringify(data)))
             .catch(err => console.error("Error fetching user:", err));
     }, []);
+*/
+
+    useEffect(() => {
+        fetch("http://localhost:8010/api/auth/user", {
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+        })
+            .then(res => res.json())
+            .then(data => {
+                console.log("User data from server:", data); // <-- add this
+                setUser(data); // <-- store as object
+            })
+            .catch(err => console.error("Error fetching user:", err));
+    }, []);
 
     return (
         <div className="dashboard">
             <header className="dashboard-header">
                 <h1>Home</h1>
-                <p>Welcome Back, {user.username}!</p>
+                <p>Welcome Back, {user.username || "user"}!</p>
             </header>
 
             <main className="main-content">
