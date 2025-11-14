@@ -229,7 +229,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findByWorkoutSession_Id(id);
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exerciseStat: exerciseStatsList) {
-            exerciseDtoList.add(new StatsDto(exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
+            exerciseDtoList.add(new StatsDto(exerciseStat.getId(), exerciseStat.getWorkoutSession().getId(), exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
         }
         return exerciseDtoList;
     }
@@ -244,7 +244,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findAll();
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exercisestat: exerciseStatsList) {
-            StatsDto statsDto = new StatsDto(exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
+            StatsDto statsDto = new StatsDto(exercisestat.getId(), exercisestat.getWorkoutSession().getId(), exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
             exerciseDtoList.add(statsDto);
         }
         return exerciseDtoList;
