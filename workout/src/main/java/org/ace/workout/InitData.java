@@ -193,5 +193,7 @@ public class InitData implements CommandLineRunner {
         workoutService.saveSession(session);
         session2.setWorkout(workout);
         workoutService.saveSession(session2);
+        session3.setWorkout(workout);
+        workoutService.saveSession(session3);
     }
 }
