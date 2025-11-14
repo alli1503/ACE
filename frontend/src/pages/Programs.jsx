@@ -1,8 +1,12 @@
 import React, {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 
 export default function Programs() {
     const [workouts, setWorkouts] = useState([]);
     const [exerciseMap, setExerciseMap] = useState({});
+    const [search, setSearch] = useState("");
+    const navigate = useNavigate();
+
 
     useEffect(() => {
         fetch("http://localhost:8100/api/workout")
@@ -18,25 +22,40 @@ export default function Programs() {
             });
     }, []);
 
+    const filteredWorkouts = workouts.filter(w =>
+        w.name.toLowerCase().includes(search.toLowerCase()) ||
+        w.goal.toLowerCase().includes(search.toLowerCase()) ||
+        w.sessions?.some(s =>
+            s.sessionType.toLowerCase().includes(search.toLowerCase())
+        )
+    );
+
+
     return (
         <div className="dashboard">
             <header className="dashboard-header">
                 <h1>Workout programs</h1>
-                <input type="text" placeholder="Search by goal or type"/>
+                <input
+                    type="text"
+                    placeholder="Search by goal or type"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
             </header>
 
             <main className="main-content">
                 {workouts.length > 0 ? (
-                    workouts.map(workout => (
-                    <div className="workout-card">
-                        <h2>{workout.name}</h2>
-                        <p>Goal: {workout.goal}</p>
+                    filteredWorkouts.map(workout => (
+                        <div key={workout.id} className="workout-card">
+                            <h2>{workout.name}</h2>
+                            <p>Goal: {workout.goal}</p>
 
-                        {workout.sessions?.map(session => (
-                            <div key={session.sessionType} className="workout-day-card" onClick={() => console.log(`Go to ${session.sessionType} page`)}>
-                                <h3>{session.sessionType}</h3>
-                                <div className="workout-grid">
-                                    {session.exercises?.map(stat => (
+                            {workout.sessions?.map(session => (
+                                <div key={session.id} className="workout-day-card"
+                                     onClick={() => navigate(`/session/${session.sessionType}`, {state: {session}})}>
+                                    <h3>{session.sessionType}</h3>
+                                    <div className="workout-grid">
+                                        {session.exercises?.map(stat => (
                                             <div key={stat.id} className="exercise-card">
                                                 <h4>{exerciseMap[stat.exerciseId] || "Loading..."}</h4>
 
@@ -44,11 +63,11 @@ export default function Programs() {
                                                 <p>{stat.kg} kg</p>
                                                 {stat.minutes > 0 && <p>Duration: {stat.minutes} min</p>}
                                             </div>
-                                    ))}
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
                     ))
                 ) : (
                     <p>Loading workouts...</p>

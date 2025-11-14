@@ -77,25 +77,8 @@ public class WorkoutServiceImpl implements WorkoutService {
             List<WorkoutSession> sessionList = workout.getSessions();
             List<SessionDto> sessionDtoList = new ArrayList<>();
 
-
             for (WorkoutSession session: sessionList) {
 
-                /*
-                                //take exerciseStats and convert to Dto
-                List<ExerciseStats> exerciseStatsList = session.getExercises();
-                List<StatsDto> statsDtoList = new ArrayList<>(); //ok
-
-                for (ExerciseStats exerciseStats: exerciseStatsList) {
-                    StatsDto statsDto = new StatsDto(exerciseStats.getId(),exerciseStats.getWorkoutSession().getId() ,exerciseStats.getMinutes(),
-                            exerciseStats.getKg(), exerciseStats.getSets(), exerciseStats.getReps());
-                    statsDtoList.add(statsDto);
-                }
-
-                SessionDto sessionDto = new SessionDto(
-                        session.getDay(), session.getSessionType(),
-                        session.getWorkout().getId(), statsDtoList
-                );
-                * */
             sessionDtoList.add(findSessionDtoById(session.getId()));
             }
             workoutDto.setSessions(sessionDtoList);
@@ -246,7 +229,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findByWorkoutSession_Id(id);
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exerciseStat: exerciseStatsList) {
-            exerciseDtoList.add(new StatsDto(exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
+            exerciseDtoList.add(new StatsDto(exerciseStat.getId(), exerciseStat.getWorkoutSession().getId(), exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
         }
         return exerciseDtoList;
     }
@@ -261,7 +244,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findAll();
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exercisestat: exerciseStatsList) {
-            StatsDto statsDto = new StatsDto(exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
+            StatsDto statsDto = new StatsDto(exercisestat.getId(), exercisestat.getWorkoutSession().getId(), exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
             exerciseDtoList.add(statsDto);
         }
         return exerciseDtoList;

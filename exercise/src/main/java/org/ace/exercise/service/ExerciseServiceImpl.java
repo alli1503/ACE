@@ -52,7 +52,7 @@ public class ExerciseServiceImpl implements ExerciseService {
         List<Exercise> exercises = exerciseRepository.findAll();
         List<ExerciseDto> exerciseDtos = new ArrayList<>();
         for (Exercise exercise: exercises) {
-            ExerciseDto exerciseDto = new ExerciseDto(exercise.getName(),exercise.getDescription());
+            ExerciseDto exerciseDto = new ExerciseDto(exercise.getId(), exercise.getName(),exercise.getDescription());
             exerciseDtos.add(exerciseDto);
         }
 
@@ -67,6 +67,7 @@ public class ExerciseServiceImpl implements ExerciseService {
          exerciseDto.setName("");
          exerciseDto.setDescription("");
         }else {
+            exerciseDto.setId(exercise.getId());
             exerciseDto.setName(exercise.getName());
             exerciseDto.setDescription(exercise.getDescription());
         }
