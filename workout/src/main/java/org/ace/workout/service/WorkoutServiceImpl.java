@@ -64,6 +64,7 @@ public class WorkoutServiceImpl implements WorkoutService {
     public WorkoutDto findWorkoutDtoById(Long id) {
         Workout workout = workoutRepository.findById(id).orElse(null);
         WorkoutDto workoutDto = new WorkoutDto();
+
         if(workout == null){
             workoutDto.setName("");
             workoutDto.setGoal("");
@@ -79,7 +80,8 @@ public class WorkoutServiceImpl implements WorkoutService {
 
             for (WorkoutSession session: sessionList) {
 
-                //take exerciseStats and convert to Dto
+                /*
+                                //take exerciseStats and convert to Dto
                 List<ExerciseStats> exerciseStatsList = session.getExercises();
                 List<StatsDto> statsDtoList = new ArrayList<>(); //ok
 
@@ -93,6 +95,8 @@ public class WorkoutServiceImpl implements WorkoutService {
                         session.getDay(), session.getSessionType(),
                         session.getWorkout().getId(), statsDtoList
                 );
+                * */
+            sessionDtoList.add(findSessionDtoById(session.getId()));
             }
             workoutDto.setSessions(sessionDtoList);
 
