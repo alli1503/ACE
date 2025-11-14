@@ -22,9 +22,8 @@ public class TrackerController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Tracker>> getTracker() {
-        List<Tracker> trackers = trackerService.getAll();
-        return new ResponseEntity<>(trackers, HttpStatus.OK);
+    public ResponseEntity<List<Tracker>> getTrackers() {
+        return new ResponseEntity<>(trackerService.getAll(), HttpStatus.OK);
     }
 
     @GetMapping("/{userId}")

@@ -75,6 +75,20 @@ services:
     networks:
      - ACE-network
 
+  postgrestracker:
+    image: postgres:15
+    container_name: postgrestracker
+    environment:
+      - "POSTGRES_USER=serviceuser"
+      - "POSTGRES_PASSWORD=servicepwd"
+      - "POSTGRES_DB=userdb"
+    ports:
+      - "5436:5432"
+    volumes:
+      - tracker_data:/var/lib/postgresql/data
+    networks:
+      - ACE-network
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
@@ -217,3 +231,4 @@ volumes:
   workout_data:
   progress_data:
   user_data:
+  tracker_data:

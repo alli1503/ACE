@@ -31,49 +31,6 @@ public class TrackerServiceImpl implements TrackerService {
         this.workoutClient = workoutClient;
         this.progressPublisher = progressPublisher;
     }
-    @PostConstruct
-    public void init() {
-        try {
-            //List<ExerciseDto> exercises = exerciseClient.getExercises();
-            ExerciseDto exercise = new ExerciseDto(1L, "Shoulder press");
-            ExerciseDto exercise2 = new ExerciseDto(2L, "Bicep curls");
-            exerciseStats.add(new ExerciseStatsDto(
-                    1L,
-                    exercise,
-                    12,
-                    3,
-                    10
-            ));
-            exerciseStats.add(new ExerciseStatsDto(
-                    2L,
-                    exercise2,
-                    15,
-                    3,
-                    12
-            ));
-            //WorkoutSessionDto session = workoutClient.getWorkoutSessions().get(0);
-
-            WorkoutSessionDto session = new WorkoutSessionDto(
-                    1L,
-                    "Monday",
-                    "Push day",
-                    exerciseStats
-            );
-
-            for (int i = 0; i < 5; i++) {
-                trackers.add(new Tracker(
-                        (long) i,
-                        1,
-                        session,
-                        LocalDate.now(),
-                        30
-
-                ));
-            }
-        }catch (Exception e) {
-            System.err.println("Error loading trackings: " + e.getMessage());
-        }
-    }
 
     @Override
     public List<Tracker> getAll() {
@@ -84,7 +41,6 @@ public class TrackerServiceImpl implements TrackerService {
     public Tracker addTracker(Tracker tracker) {
         trackers.add(tracker);
 
-        //progressPublisher.publishEventString("String sent");
         progressPublisher.publishEventUpdate(tracker);
 
         return tracker;

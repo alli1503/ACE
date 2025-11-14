@@ -1,70 +1,37 @@
 package org.ace.tracker.model;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.*;
 import org.ace.tracker.dto.WorkoutSessionDto;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Tracker {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private long userId;
-    private WorkoutSessionDto session;
+
+    private long sessionId;
     private LocalDate date;
-    //private Duration duration;
     private int duration;
 
-    public Tracker(long id, long userId, WorkoutSessionDto session, LocalDate date, int duration) {
-        this.id = id;
+    public Tracker(long userId, long sessionId, LocalDate date, int duration) {
         this.userId = userId;
-        this.session = session;
+        this.sessionId = sessionId;
         this.date = date;
         this.duration = duration;
     }
 
-    public Tracker() {
-
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(long userId) {
-        this.userId = userId;
-    }
-
-    public WorkoutSessionDto getSession() {
-        return session;
-    }
-
-    public void setSession(WorkoutSessionDto session) {
-        this.session = session;
-    }
-
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
-    }
 }
