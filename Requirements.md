@@ -10,7 +10,7 @@ architecture, as discussed in class.
 
 Required (but not sufficient) for D
 - [ ] 4. Each service has a clear structure and functionality.
-- [ ] 5. The architecture of the project is consistent with the documentation. (All services are
+- [x] 5. The architecture of the project is consistent with the documentation. (All services are
 described in the architecture, they can be found in the project, their functionality, structure,
 interactions are documented.
 - [x] 6. The project can be deployed as a group of Docker containers.
@@ -22,8 +22,8 @@ services – Gateway
 balancing
 
 Required (but not sufficient) for B
-- [ ] 9. The project has a means of centrally controlling the health of running services – health
-check
+- [x] 9. The project has a means of centrally controlling the health of running services – health
+check - partially done
 - [x] 10. The project, and all services and necessary components, can be started via docker
 compose (using the command ‘docker compose up’). The project is ready for integration into
 a CI/CD pipeline.
