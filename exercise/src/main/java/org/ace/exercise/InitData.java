@@ -23,20 +23,65 @@ public class InitData implements CommandLineRunner {
     }
 
     public void run(String... args) {
-        ExerciseDto exerciseDto = new ExerciseDto(
+        ExerciseDto dto1 = new ExerciseDto(
                 "Bicep curls",
                 "For rock hard biceps"
         );
-        exerciseService.addExercise(exerciseDto);
-        ExerciseDto exerciseDto2 = new ExerciseDto(
+        exerciseService.addExercise(dto1);
+
+        ExerciseDto dto2 = new ExerciseDto(
                 "Shoulder press",
                 "Boulder shoulders coming your way"
         );
-        exerciseService.addExercise(exerciseDto2);
-        ExerciseDto exerciseDto3 = new ExerciseDto(
+        exerciseService.addExercise(dto2);
+
+        ExerciseDto dto3 = new ExerciseDto(
                 "Deadlift",
                 "Lives up to its name"
         );
-        exerciseService.addExercise(exerciseDto3);
+        exerciseService.addExercise(dto3);
+
+        ExerciseDto dto4 = new ExerciseDto(
+                "Hip thrust",
+                "Get that pump"
+        );
+        exerciseService.addExercise(dto4);
+
+        ExerciseDto dto5 = new ExerciseDto(
+                "Back squat",
+                "Knee pain coming your way"
+        );
+        exerciseService.addExercise(dto5);
+
+        ExerciseDto dto6 = new ExerciseDto(
+                "Bench press",
+                "Grow them pecs"
+        );
+        exerciseService.addExercise(dto6);
+
+        ExerciseDto dto7 = new ExerciseDto(
+                "Dips",
+                "To look cool in the gym"
+        );
+        exerciseService.addExercise(dto7);
+
+        ExerciseDto dto8 = new ExerciseDto(
+                "Lat pulldown",
+                "Most beloved exercise"
+        );
+        exerciseService.addExercise(dto8);
+
+        ExerciseDto dto9 = new ExerciseDto(
+                "Bulgarian split squats",
+                "Will make a grown man cry"
+        );
+        exerciseService.addExercise(dto9);
+
+        ExerciseDto dto10 = new ExerciseDto(
+                "Barbell Row",
+                "Work that back right"
+        );
+        exerciseService.addExercise(dto10);
     }
+
 }
