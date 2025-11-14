@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.ace.workout.model.WorkoutSession;
+import org.springframework.cloud.client.loadbalancer.LoadBalancerProperties;
 
 public class StatsDto {
     private Long exerciseId;
@@ -17,6 +18,14 @@ public class StatsDto {
     public StatsDto(Long exerciseId, Long sessionId, int minutes, double kg, int sets, int reps) {
         this.exerciseId = exerciseId;
         this.sessionId = sessionId;
+        this.minutes = minutes;
+        this.kg = kg;
+        this.sets = sets;
+        this.reps = reps;
+    }
+
+    //Mulig feil
+    public StatsDto(int minutes, double kg, int sets, int reps){
         this.minutes = minutes;
         this.kg = kg;
         this.sets = sets;

@@ -24,11 +24,13 @@ import java.util.NoSuchElementException;
 public class ExerciseServiceImpl implements ExerciseService {
 
 
-    @Autowired
+
     private ExerciseRepository exerciseRepository;
     private final List<Exercise> testList = new ArrayList<>();
-
-    public ExerciseServiceImpl() {
+    @Autowired
+    public ExerciseServiceImpl(ExerciseRepository exerciseRepository) {
+        this.exerciseRepository = exerciseRepository;
+        /*
         ObjectMapper mapper = new ObjectMapper();
         //File jsonFile = new File("exercise/src/main/resources/exercise.json")  gotta make
 
@@ -42,31 +44,39 @@ public class ExerciseServiceImpl implements ExerciseService {
         catch(IOException e){
             e.printStackTrace();
         }
+        */
     }
+
     @Override
-    public List<Exercise> findAll(){
-        return exerciseRepository.findAll();
+    public List<ExerciseDto> findAll(){
+        List<Exercise> exercises = exerciseRepository.findAll();
+        List<ExerciseDto> exerciseDtos = new ArrayList<>();
+        for (Exercise exercise: exercises) {
+            ExerciseDto exerciseDto = new ExerciseDto(exercise.getName(),exercise.getDescription());
+            exerciseDtos.add(exerciseDto);
+        }
+
+        return exerciseDtos;
     };
-    @Override
-    public List<Exercise> getAll(){
-
-        System.out.println("Testing som stuff" + LocalDate.now().toString());
-        return testList;
-
-    }
-    @Override
-    public Exercise findById(Long id) {
-        return exerciseRepository.findById(id).orElse(null);
-    }
-    @Override
-    public Exercise addExercise(Exercise exercise){
-        return exerciseRepository.save(exercise);
-    }
 
     @Override
-    public Exercise addExercise(ExerciseDto exerciseDto){
-        return exerciseRepository.save(new Exercise(exerciseDto.getName(), exerciseDto.getDescription()));
+    public ExerciseDto findById(Long id) {
+        Exercise exercise = exerciseRepository.findById(id).orElse(null);
+        ExerciseDto exerciseDto = new ExerciseDto();
+        if(exercise == null) {// null make exerciseDto name= "", description= ""
+         exerciseDto.setName("");
+         exerciseDto.setDescription("");
+        }else {
+            exerciseDto.setName(exercise.getName());
+            exerciseDto.setDescription(exercise.getDescription());
+        }
+        return exerciseDto;
     }
-
+    @Override
+    public ExerciseDto addExercise(ExerciseDto exerciseDto){
+        Exercise exercise = new Exercise(exerciseDto.getName(), exerciseDto.getDescription());
+        exerciseRepository.save(exercise);
+        return exerciseDto;
+    }
 
 }

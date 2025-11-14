@@ -1,16 +1,19 @@
 package org.ace.exercise.model;
 
 public class ExerciseDto {
+
     private String name;
     private String description;
 
-    public ExerciseDto(String name, String description) {
+    public ExerciseDto( String name, String description) {
+
         this.name = name;
         this.description = description;
     }
 
     public ExerciseDto() {
     }
+
 
     public String getName() {
         return name;

@@ -21,18 +21,18 @@ public class ExerciseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Exercise>> getExercises() {
-        List<Exercise> exercises = exerciseService.findAll();
+    public ResponseEntity<List<ExerciseDto>> getExercises() {
+        List<ExerciseDto> exercises = exerciseService.findAll();
         return new ResponseEntity<>(exercises, HttpStatus.OK);
     }
     @GetMapping("/{exerciseId}")
-    public ResponseEntity<Exercise> getExerciseById(@PathVariable Long exerciseId) {
-        Exercise exercise = exerciseService.findById(exerciseId);
-        return ResponseEntity.ok(exercise);
+    public ResponseEntity<ExerciseDto> getExerciseById(@PathVariable Long exerciseId) {
+        ExerciseDto exerciseDto = exerciseService.findById(exerciseId);
+        return ResponseEntity.ok(exerciseDto);
     }
 
     @PostMapping
-    public ResponseEntity<Exercise> addExercise(@RequestBody ExerciseDto exerciseDto ) {
+    public ResponseEntity<ExerciseDto> addExercise(@RequestBody ExerciseDto exerciseDto ) {
         return ResponseEntity.ok(exerciseService.addExercise(exerciseDto));
 
     }

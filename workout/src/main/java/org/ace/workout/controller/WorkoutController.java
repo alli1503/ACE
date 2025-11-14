@@ -27,20 +27,21 @@ public class WorkoutController {
     public WorkoutController(WorkoutService workoutService) {this.workoutService = workoutService;}
 
     @GetMapping
-    public ResponseEntity<List<Workout>> getAllWorkouts() {
+    public ResponseEntity<List<WorkoutDto>> getAllWorkouts() {
         return ResponseEntity.ok(workoutService.findAllWorkouts());
     }
 
+    //Change to Dto
     @GetMapping("/{workoutId}")
-    public ResponseEntity<Workout> getWorkoutById(@PathVariable Long workoutId) {  //HashMap<Long, ExerciseStats>
-        Workout workout = workoutService.findWorkoutById(workoutId);
-        return ResponseEntity.ok(workout);
+    public ResponseEntity<WorkoutDto> getWorkoutById(@PathVariable Long workoutId) {  //HashMap<Long, ExerciseStats>
+        WorkoutDto workoutDto = workoutService.findWorkoutDtoById(workoutId);
+        return ResponseEntity.ok(workoutDto);
     }
 
     @PostMapping
-    public ResponseEntity<Workout> addWorkout(@RequestBody WorkoutDto workoutDto) {
-        Workout savedWorkout = workoutService.saveWorkout(workoutDto);
-        return ResponseEntity.ok(savedWorkout);
+    public ResponseEntity<WorkoutDto> addWorkout(@RequestBody WorkoutDto workoutDto) {
+        WorkoutDto savedWorkoutDto = workoutService.saveWorkoutDto(workoutDto);
+        return ResponseEntity.ok(savedWorkoutDto);
     }
 
     @DeleteMapping("/{workoutId}")
