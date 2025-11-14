@@ -16,7 +16,9 @@ Password: password
 
 _Team members: 19, Eskil, Camila_
 
-The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain. 
+The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain, which communicates through REST and asynchronous messaging. 
+The log in is handled by the User service, and when logged in, the user will be able to explore the application. The frontend retrieves workout programs from the Workout service, exercise data from the Exercise service, and the users progress from the progress service. 
+When a user start a new session, the data is collected and handled by the Tracking service. When the session is done, the Tracking service publishes session data to RabbitMQ, and Progress service consumes the message and stores the session. 
 
 Hvordan alle er koblet sammen: exercise <-> synch <-> workout <-> synch -> tracker - asynch <- progress, user (?)
 
@@ -99,4 +101,18 @@ Responsible for:
 **Database services**: 
 
 A PostgreSQL database is implemented for Exercise, Workout, Tracker, Progress and User.
+
+**Consul**
+
+This provides:
+ - Automatic registration and health checks for each of the running services
+ - Overview of where each service instance is running
+
+**RabbitMQ**
+
+RabbitMQ is established for asynchronous communication between the Tracking and Progress Service.
+It is used to:
+ - Publish the session data stored in Tracker
+ - Ensure delivery even if services are temporarily unavailable through queue messages
+ - Allows the Progress Service to process sessions independently
 
