@@ -1,55 +1,118 @@
 # ACE
 
-How to start:
+**How to start:**
 
 docker compose build
 
 docker compose up -d
 
-Overview of the project 
+Login credentials:
 
-We are developing a workout and fitness tracking application designed for users who want to track and improve their training routines. 
+Username: muscleman
+
+Password: password
+
+### Overview of the project 
+
+_Team members: 19, Eskil, Camila_
+
+The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain, which communicates through REST and asynchronous messaging. 
+The log in is handled by the User service, and when logged in, the user will be able to explore the application. The frontend retrieves workout programs from the Workout service, exercise data from the Exercise service, and the users progress from the progress service. 
+When a user start a new session, the data is collected and handled by the Tracking service. When the session is done, the Tracking service publishes session data to RabbitMQ, and Progress service consumes the message and stores the session. 
+
+Hvordan alle er koblet sammen: exercise <-> synch <-> workout <-> synch -> tracker - asynch <- progress, user (?)
+
+Fra arbeidskrav:
+
 The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals.
 The application will be built using microservices, each responsible for a specific domain. That ensures scalability, modularity, and flexibility for future expansion. This way we can have independent development and deployment of features like workout tracking, user management, and program generation, making the system easier to maintain and extend over time. 
 
-Priority user stories:
 
-As a user, I want premade workout programs I can follow so that it is easier to know what exercises to do.
+### User stories and requirements:
 
-As a user, I want to log my workouts so that I can track my progression at the gym.
-
-As a user, I want to create my own workout programs so that I can build a personalized training plan for myself.
-
-Requirements
-
-From “I want premade workout programs I can follow”:
+_As a user, I want premade workout programs I can follow so that it is easier to know what exercises to do._
 - The system must show a list of available workout programs (both prebuilt and self-built).
 - Users should be able to pick one or more workout programs.
 - The system must display these chosen workouts in a clear way that makes them easy to follow during training.
 
-From “I want to log my workouts”:
-- The system must allow the user to add workout data like exercises, weights, sets, reps and time.
+_As a user, I want to log my workouts so that ..._
+- The system must allow the user to start a workout.
+- The user should be able to choose an exercise, and add data like weight, sets and reps
+- 
+
+_As a user, I want to see previous workouts so that I can track my progression at the gym_
 - The workout logs should be stored and saved in the user’s account.
 - The system must show a “history” so users can monitor progression over time.
 
-From “I want to create my own workout programs”:
+_As a user, I want to create my own workout programs so that I can build a personalized training plan for myself._  
 - The system must allow the users to create, edit and save their own workout programs.
 - Custom programs must be saved in the database and appear together with premade programs.
 - Programs should be editable by the user. 
 
-Architecture overview
-
-Main components:
-
-User service: for creating and handling of user accounts, authentication and personal data. (Nice to have)
-Workout service: handles workout programs (pre-built and user created). (Must have)
-Exercise service: stores exercise data. (Must have)
-Tracking services: logs user workout activity and gives user history/progression data.
-Session resolver: Handles complete and incomplete workout sessions, “cleans” data if incomplete, and sends to tracking service
-Database services: databases for each service. (Must have)
-Frontend: provides UI for pages for workout browsing, workout creation, logging sessions and viewing history. (Nice to have)
+_As a developer, I want the microservices to be scalable and modular_  
+- The services must have a clear structure and be responsible for a specific domain
+- The different services must be independently developed and deployed
+- The system must be easy to maintain and extend over  time
 
 
+### Architecture overview
 
+ADD PICTURE OF DIAGRAM HERE
 
+**Main components:**
+
+**Frontend**: 
+
+The user interface for interacting with the system. 
+It provides pages for:
+ - Browsing premade workout programs
+ - Logging workout sessions
+ - Getting an overview over completed workouts
+
+**User service**: 
+
+Responsible for:
+ - Management of user accounts
+ - Authentication and authorization
+
+**Workout service**: 
+
+Responsible for:
+ - Managing workout programs
+ - Organizing exercises within sessions
+ - Statistics for the exercises in the workout
+
+**Exercise service**: 
+
+Responsible for:
+- Storing exercise-related information
+
+**Tracking service**: 
+
+Responsible for:
+ - Handling the completed workout sessions
+ - Sending the data to progress service
+
+**Progress service**: 
+
+Responsible for:
+ - Giving the user an overview of workout history and progression
+
+**Database services**: 
+
+A PostgreSQL database is implemented for Exercise, Workout, Tracker, Progress and User.
+
+**Consul**
+
+This provides:
+ - Automatic registration and health checks for each of the running services
+ - Overview of where each service instance is running
+
+**RabbitMQ**
+
+RabbitMQ is established for asynchronous communication between the Tracking and Progress Service.
+It is used to:
+ - Publish the session data stored in Tracker
+ - Ensure delivery even if services are temporarily unavailable through queue messages
+ - Allows the Progress Service to process sessions independently
 

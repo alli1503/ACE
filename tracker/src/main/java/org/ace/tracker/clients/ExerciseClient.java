@@ -1,7 +1,6 @@
 package org.ace.tracker.clients;
 
 import org.ace.tracker.dto.ExerciseDto;
-import org.ace.tracker.dto.ExerciseStatsDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.core.ParameterizedTypeReference;
@@ -25,16 +24,7 @@ public class ExerciseClient {
         this.url = url;
         this.restTemplate = builder.build();
     }
-    public ExerciseDto getExerciseById(Long exerciseId) {
-        ResponseEntity<ExerciseDto> response = restTemplate.exchange(
-                url + "/" + exerciseId,
-                HttpMethod.GET,
-                null,
-                new ParameterizedTypeReference<ExerciseDto>() {}
 
-        );
-        return response.getBody();
-    }
     public List<ExerciseDto> getExercises() {
 
         ResponseEntity<List<ExerciseDto>> responseEntity1 = restTemplate.exchange(
