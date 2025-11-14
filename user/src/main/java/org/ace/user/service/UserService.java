@@ -1,6 +1,6 @@
 package org.ace.user.service;
 
-import org.ace.user.SecurityUser;
+import org.ace.user.model.SecurityUser;
 import org.ace.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

@@ -25,6 +25,17 @@ public class WorkoutClient {
         this.url = url;
     }
 
+    public WorkoutSessionDto getWorkoutSessionById(Long sessionId) {
+        ResponseEntity<WorkoutSessionDto> response = restTemplate.exchange(
+                url + "/session/" + sessionId,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<WorkoutSessionDto>() {}
+
+        );
+        return response.getBody();
+    }
+
     public List<WorkoutSessionDto> getWorkoutSessions() {
 
         ResponseEntity<List<WorkoutSessionDto>> responseEntity1 = restTemplate.exchange(
@@ -37,6 +48,17 @@ public class WorkoutClient {
         System.out.println("Succesfully connected to workout!" + LocalDate.now());
 
         return responseEntity1.getBody();
+    }
+
+    public ExerciseStatsDto getExerciseStatsById(Long exerciseStatsId) {
+        ResponseEntity<ExerciseStatsDto> response = restTemplate.exchange(
+                url + "/stats/" + exerciseStatsId,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<ExerciseStatsDto>() {}
+
+        );
+        return response.getBody();
     }
 
     public List<ExerciseStatsDto> getExerciseStats() {

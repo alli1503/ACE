@@ -25,6 +25,16 @@ public class ExerciseClient {
         this.restTemplate = builder.build();
     }
 
+    public ExerciseDto getExerciseById(Long exerciseId) {
+        ResponseEntity<ExerciseDto> response = restTemplate.exchange(
+                url + "/" + exerciseId,
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<ExerciseDto>() {}
+
+        );
+        return response.getBody();
+    }
     public List<ExerciseDto> getExercises() {
 
         ResponseEntity<List<ExerciseDto>> responseEntity1 = restTemplate.exchange(
