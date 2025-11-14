@@ -77,25 +77,8 @@ public class WorkoutServiceImpl implements WorkoutService {
             List<WorkoutSession> sessionList = workout.getSessions();
             List<SessionDto> sessionDtoList = new ArrayList<>();
 
-
             for (WorkoutSession session: sessionList) {
 
-                /*
-                                //take exerciseStats and convert to Dto
-                List<ExerciseStats> exerciseStatsList = session.getExercises();
-                List<StatsDto> statsDtoList = new ArrayList<>(); //ok
-
-                for (ExerciseStats exerciseStats: exerciseStatsList) {
-                    StatsDto statsDto = new StatsDto(exerciseStats.getId(),exerciseStats.getWorkoutSession().getId() ,exerciseStats.getMinutes(),
-                            exerciseStats.getKg(), exerciseStats.getSets(), exerciseStats.getReps());
-                    statsDtoList.add(statsDto);
-                }
-
-                SessionDto sessionDto = new SessionDto(
-                        session.getDay(), session.getSessionType(),
-                        session.getWorkout().getId(), statsDtoList
-                );
-                * */
             sessionDtoList.add(findSessionDtoById(session.getId()));
             }
             workoutDto.setSessions(sessionDtoList);
