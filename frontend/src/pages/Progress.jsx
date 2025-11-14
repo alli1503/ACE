@@ -86,12 +86,14 @@ export default function Progress () {
                             ))}
                             </tbody>
                         </table>
+
+                        <h2>Monthly activity</h2>
+                        <div className="graph">
+                            <MyBarChart/>
+                        </div>
                     </>
                 )}
             </main>
-            <div className="graph">
-            <MyBarChart/>
-            </div>
         </div>
     )
 }
