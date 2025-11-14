@@ -28,15 +28,16 @@ export default function Programs() {
             <main className="main-content">
                 {workouts.length > 0 ? (
                     workouts.map(workout => (
-                    <div className="workout-card">
-                        <h2>{workout.name}</h2>
-                        <p>Goal: {workout.goal}</p>
+                        <div className="workout-card">
+                            <h2>{workout.name}</h2>
+                            <p>Goal: {workout.goal}</p>
 
-                        {workout.sessions?.map(session => (
-                            <div key={session.sessionType} className="workout-day-card" onClick={() => console.log(`Go to ${session.sessionType} page`)}>
-                                <h3>{session.sessionType}</h3>
-                                <div className="workout-grid">
-                                    {session.exercises?.map(stat => (
+                            {workout.sessions?.map(session => (
+                                <div key={session.sessionType} className="workout-day-card"
+                                     onClick={() => navigate(`/session/${session.sessionType}`, {state: {session}})}>
+                                    <h3>{session.sessionType}</h3>
+                                    <div className="workout-grid">
+                                        {session.exercises?.map(stat => (
                                             <div key={stat.id} className="exercise-card">
                                                 <h4>{exerciseMap[stat.exerciseId] || "Loading..."}</h4>
 
@@ -44,11 +45,11 @@ export default function Programs() {
                                                 <p>{stat.kg} kg</p>
                                                 {stat.minutes > 0 && <p>Duration: {stat.minutes} min</p>}
                                             </div>
-                                    ))}
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
                     ))
                 ) : (
                     <p>Loading workouts...</p>
