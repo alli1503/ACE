@@ -1,6 +1,5 @@
-package org.ace.user;
+package org.ace.user.model;
 
-import org.ace.user.model.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

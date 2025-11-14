@@ -1,40 +1,97 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
+import MyBarChart from "../components/Chart.jsx";
 
 export default function Progress () {
+    const [progressData, setProgressdata] = useState([]);
+    const [exercises, setExercises] = useState([]);
+    const [selectedExercise, setSelectedExercise] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchExercises = async () => {
+            try {
+                const res = await fetch("http://localhost:8100/api/exercise");
+                const data = await res.json();
+                setExercises(data);
+            } catch (err) {
+                console.error("Error fetching exercises: ", err);
+            }
+        }
+        fetchExercises();
+    }, []);
+
+    useEffect(() => {
+        if (!selectedExercise) return;
+        const fetchProgress = async () => {
+            try {
+                setLoading(true);
+                const res = await fetch(`http://localhost:8006/api/progress/1/${selectedExercise}`);
+                // change user to dynamic user later when it's fully functional
+                const data = await res.json();
+                setProgressdata(data);
+            } catch (err) {
+                console.error("error fetching progress:", err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProgress();
+    }, [selectedExercise]);
+
     return (
         <div className="dashboard">
             <header className="dashboard-header">
                 <h1>Progress</h1>
-                <p>Progress Chart</p>
+                <p>Choose an exercise:</p>
+                <select
+                    className="select-container"
+                    value={selectedExercise}
+                    onChange={(e) => setSelectedExercise(e.target.value)}
+                >
+                    <option value="">Select an exercise</option>
+                    {exercises.map((ex) => (
+                        <option key={ex.id} value={ex.id}>
+                            {ex.name}
+                        </option>
+                    ))}
+                </select>
             </header>
 
             <main className="main-content">
-                <h2>History</h2>
-                <table className="progress-table">
-                    <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Program</th>
-                        <th>Volume</th>
-                        <th>Duration</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>October 13</td>
-                        <td>Legs B</td>
-                        <td>10,500 kg</td>
-                        <td>05 min</td>
-                    </tr>
-                    <tr>
-                        <td>October 11</td>
-                        <td>Push A</td>
-                        <td>12,400 kg</td>
-                        <td>70 min</td>
-                    </tr>
-                    </tbody>
-                </table>
+                {loading && <p>Loading progress...</p>}
+
+                {!loading && progressData.length > 0 && (
+                    <>
+                        <h2>History</h2>
+                        <table className="progress-table">
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Program</th>
+                                <th>Volume</th>
+                                <th>Duration</th>
+                                <th>1 Rep Max</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {progressData.map((p, index) => (
+                                <tr key={index}>
+                                    <td>{p.date}</td>
+                                    <td>{p.exerciseId}</td>
+                                    <td>{p.totalVolume} kg</td>
+                                    <td>{p.duration}</td>
+                                    <td>{p.oneRepMaxEstimate}</td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </>
+                )}
             </main>
+            <div className="graph">
+            <MyBarChart/>
+            </div>
         </div>
     )
-};
+}

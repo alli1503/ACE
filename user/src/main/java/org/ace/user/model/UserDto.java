@@ -1,10 +1,10 @@
 package org.ace.user.model;
 
-public class LoginRequest {
+public class UserDto {
     private String username;
     private String password;
 
-    public LoginRequest(String username, String password) {
+    public UserDto(String username, String password) {
         this.username = username;
         this.password = password;
     }
