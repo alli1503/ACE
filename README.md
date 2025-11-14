@@ -14,20 +14,29 @@ Password: password
 
 ### Overview of the project 
 
-We are developing a workout and fitness tracking application designed for users who want to track and improve their training routines. 
+_Team members: 19, Eskil, Camila_
+
+The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain. 
+
+Fra arbeidskrav:
+
 The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals.
 The application will be built using microservices, each responsible for a specific domain. That ensures scalability, modularity, and flexibility for future expansion. This way we can have independent development and deployment of features like workout tracking, user management, and program generation, making the system easier to maintain and extend over time. 
 
 
-### User stories:
+### User stories and requirements:
 
 _As a user, I want premade workout programs I can follow so that it is easier to know what exercises to do._
 - The system must show a list of available workout programs (both prebuilt and self-built).
 - Users should be able to pick one or more workout programs.
 - The system must display these chosen workouts in a clear way that makes them easy to follow during training.
 
-_As a user, I want to log my workouts so that I can track my progression at the gym._
-- The system must allow the user to add workout data like exercises, weights, sets, reps and time.
+_As a user, I want to log my workouts so that ..._
+- The system must allow the user to start a workout.
+- The user should be able to choose an exercise, and add data like weight, sets and reps
+- 
+
+_As a user, I want to see previous workouts so that I can track my progression at the gym_
 - The workout logs should be stored and saved in the user’s account.
 - The system must show a “history” so users can monitor progression over time.
 
@@ -36,6 +45,11 @@ _As a user, I want to create my own workout programs so that I can build a perso
 - Custom programs must be saved in the database and appear together with premade programs.
 - Programs should be editable by the user. 
 
+_As a developer, I want the microservices to be scalable and modular_  
+- The services must have a clear structure and be responsible for a specific domain
+- The different services must be independently developed and deployed
+- The system must be easy to maintain and extend over  time
+
 
 ### Architecture overview
 
@@ -43,17 +57,44 @@ ADD PICTURE OF DIAGRAM HERE
 
 **Main components:**
 
-**Frontend**: Provides UI for pages for browsing premade workouts, starting and logging workouts and getting an overview over completed workouts.
+**Frontend**: 
 
-**User service**: For creating and handling of user accounts, authentication and personal data. (Nice to have)
+The user interface for interacting with the system. 
+It provides pages for:
+ - Browsing premade workout programs
+ - Logging workout sessions
+ - Getting an overview over completed workouts
 
-**Workout service**: Handles workout programs, stats for the exercises in the workout and the sessions in the workout programs.
+**User service**: 
 
-**Exercise service**: For handling exercise data.
+Responsible for:
+ - Management of user accounts
+ - Authentication and authorization
 
-**Tracking service**: Handles complete and incomplete workout sessions, “cleans” data if incomplete, and sends to progress service.
+**Workout service**: 
 
-**Progress service**: Logs user workout activity and gives user history/progression data.
+Responsible for:
+ - Managing workout programs
+ - Organizing exercises within sessions
+ - Statistics for the exercises in the workout
 
-**Database services**: PostgreSQL is implemented for Exercise, Workout, Tracker, Progress and User.
+**Exercise service**: 
+
+Responsible for:
+- Storing exercise-related information
+
+**Tracking service**: 
+
+Responsible for:
+ - Handling the completed workout sessions
+ - Sending the data to progress service
+
+**Progress service**: 
+
+Responsible for:
+ - Giving the user an overview of workout history and progression
+
+**Database services**: 
+
+A PostgreSQL database is implemented for Exercise, Workout, Tracker, Progress and User.
 
