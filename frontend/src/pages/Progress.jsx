@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from "react";
+import MyBarChart from "../components/Chart.jsx";
 
 export default function Progress () {
     const [progressData, setProgressdata] = useState([]);
@@ -55,7 +56,6 @@ export default function Progress () {
                         </option>
                     ))}
                 </select>
-
             </header>
 
             <main className="main-content">
@@ -89,6 +89,9 @@ export default function Progress () {
                     </>
                 )}
             </main>
+            <div className="graph">
+            <MyBarChart/>
+            </div>
         </div>
     )
 }

@@ -22,17 +22,22 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+//@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class UserController {
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
 
+
+    private AuthenticationManager authenticationManager;
+
     @Autowired
-    public UserController(UserService userService, PasswordEncoder passwordEncoder) {
+    public UserController(UserService userService, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
     }
-/*
+
+    /*
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         UserDetails user = userService.loadUserByUsername(request.getUsername());
@@ -42,6 +47,25 @@ public class UserController {
        return ResponseEntity.ok(user);
     }
 */
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpServletRequest req) {
+        try {
+            Authentication auth = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
+            );
+            SecurityContextHolder.getContext().setAuthentication(auth);
+
+            // Create session
+            HttpSession session = req.getSession(true);
+            session.setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
+
+            UserDetails user = (UserDetails) auth.getPrincipal();
+            return ResponseEntity.ok(user);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
+        }
+    }
+/*
     @GetMapping("/user")
     public ResponseEntity<?> getCurrentUser(Authentication auth) {
         if (auth == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -52,5 +76,18 @@ public class UserController {
                     .body(Map.of("error", "User not found"));
         }
         return ResponseEntity.ok(user);
+    }
+*/
+    @GetMapping("/user")
+    public ResponseEntity<?> getCurrentUser(Authentication auth) {
+        if (auth == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        UserDetails userDetails = (UserDetails) auth.getPrincipal();
+
+        Map<String, Object> response = Map.of(
+                "username", userDetails.getUsername(),
+                "authorities", userDetails.getAuthorities()
+        );
+
+        return ResponseEntity.ok(response);
     }
 }

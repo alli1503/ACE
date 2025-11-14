@@ -53,6 +53,11 @@ spring:
               uri: lb://progress/
               predicates:
                 - Path=/api/progress
+
+            - id: user
+              uri: lb://user/
+              predicates:
+                - Path=/api/auth, /api/auth/**
           globalcors:
             corsConfigurations:
               '[/**]':
