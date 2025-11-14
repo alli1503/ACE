@@ -35,17 +35,6 @@ public class ProgressPublisher {
         this.workoutClient = workoutClient;
     }
 
-    /*
-        public void publishEventString(final String message) {
-            String routingKey = "tracker.event";
-
-            log.info("Publishing message to rabbitmq: {}", message);
-
-            amqpTemplate.convertAndSend(exchangeName, routingKey, message);
-        }
-
-
-     */
     public void publishEventUpdate(Tracker tracker) {
         String routingKey = "tracker.event";
         WorkoutSessionDto sessionDto = workoutClient.getWorkoutSessionById(tracker.getId());
@@ -53,7 +42,7 @@ public class ProgressPublisher {
         sessionMap.put("id", sessionDto.getId());
         sessionMap.put("day", sessionDto.getDay());
         sessionMap.put("sessionType", sessionDto.getSessionType());
-
+/*
         List<ExerciseStatsDto> statsDto = workoutClient.getExerciseStats();
         //build exercises list
         var exerciseList = tracker.getSession().getExercises().stream().map(exerciseStat -> {
@@ -71,7 +60,7 @@ public class ProgressPublisher {
         }).toList();
 
         sessionMap.put("exercises", exerciseList);
-
+*/
         Map<String, Object> progressEvent = Map.of(
                 "userId", tracker.getUserId(),
                 "session", sessionMap,
@@ -82,18 +71,4 @@ public class ProgressPublisher {
         amqpTemplate.convertAndSend(exchangeName, routingKey, progressEvent);
         log.info("progress event sent: {}", progressEvent);
     }
-
-
-        /*String routingKey = "tracker.event";
-
-        Map<String, Object> progress = Map.of(
-                "userId", tracker.getUserId(),
-                "day", tracker.getSession().getDay(),
-                "workoutType", tracker.getSession().getSessionType(),
-                "duration", tracker.getDuration()
-        );
-
-        amqpTemplate.convertAndSend(exchangeName, routingKey, progress);
-
-        System.out.println("Progress sent" + progress);*/
 }
