@@ -161,7 +161,7 @@ export default function LogWorkout() {
     return (
         <div className="dashboard">
             <header className="dashboard-header">
-                <h1>Log Workout</h1>
+                <h1>tracker</h1>
             </header>
 
             {!workoutStarted ? (

@@ -12,13 +12,13 @@ public class SessionDto {
     private String day;
     private String sessionType;
     private Long workoutId;
-    private List<Long> exerciseIds; //exerciseStats?
+    private List<StatsDto> exercisestats; //exerciseStats? //statsDto
 
-    public SessionDto(String day, String sessionType, Long workoutId, List<Long> exerciseIds) {
+    public SessionDto(String day, String sessionType, Long workoutId, List<StatsDto> exercisestats) {
         this.day = day;
         this.sessionType = sessionType;
         this.workoutId = workoutId;
-        this.exerciseIds = exerciseIds;
+        this.exercisestats = exercisestats;
     }
 
     public SessionDto() {
@@ -48,11 +48,11 @@ public class SessionDto {
         this.workoutId = workoutId;
     }
 
-    public List<Long> getExerciseIds() {
-        return exerciseIds;
+    public List<StatsDto> getExercisestats() {
+        return exercisestats;
     }
 
-    public void setExerciseIds(List<Long> exerciseIds) {
-        this.exerciseIds = exerciseIds;
+    public void setExercisestats(List<StatsDto> exercisestats) {
+        this.exercisestats = exercisestats;
     }
 }

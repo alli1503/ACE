@@ -19,12 +19,12 @@ public class ExerciseStatsController {
     public ExerciseStatsController(WorkoutService workoutService) {this.workoutService = workoutService;}
 
     @GetMapping
-    public ResponseEntity<List<ExerciseStats>> getAllStats() {
-        return ResponseEntity.ok(workoutService.findAllExerciseStats());
+    public ResponseEntity<List<StatsDto>> getAllStats() {
+        return ResponseEntity.ok(workoutService.findAllExerciseStatDtos());
     }
     @GetMapping("/{statsId}")
-    public ResponseEntity<ExerciseStats> getExerciseStatsById(@PathVariable Long statsId) {
-        ExerciseStats stats = workoutService.findExerciseStatsById(statsId);
+    public ResponseEntity<StatsDto> getExerciseStatsById(@PathVariable Long statsId) {
+        StatsDto stats = workoutService.findExerciseStatsDtoById(statsId);
         return ResponseEntity.ok(stats);
     }
 

@@ -23,14 +23,14 @@ public class WorkoutSessionController {
     }
 
     @GetMapping("/{sessionId}")
-    public ResponseEntity<WorkoutSession> getSessionById(@PathVariable Long sessionId) {
-        WorkoutSession session = workoutService.findSessionById(sessionId);
+    public ResponseEntity<SessionDto> getSessionById(@PathVariable Long sessionId) {
+        SessionDto session = workoutService.findSessionDtoById(sessionId);
         return ResponseEntity.ok(session);
     }
     @PostMapping
-    public ResponseEntity<WorkoutSession> addSession(@RequestBody SessionDto sessionDto) {
-        WorkoutSession savedSession = workoutService.saveSession(sessionDto);
-        return ResponseEntity.ok(savedSession);
+    public ResponseEntity<String> addSession(@RequestBody SessionDto sessionDto) {
+         workoutService.saveSessionDto(sessionDto);
+        return ResponseEntity.ok("session added");
     }
 
     @DeleteMapping("/{sessionId}")

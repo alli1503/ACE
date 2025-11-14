@@ -23,20 +23,20 @@ public class InitData implements CommandLineRunner {
     }
 
     public void run(String... args) {
-        Exercise exercise = new Exercise(
+        ExerciseDto exerciseDto = new ExerciseDto(
                 "Bicep curls",
                 "For rock hard biceps"
         );
-        exerciseService.addExercise(exercise);
-        Exercise exercise2 = new Exercise(
+        exerciseService.addExercise(exerciseDto);
+        ExerciseDto exerciseDto2 = new ExerciseDto(
                 "Shoulder press",
                 "Boulder shoulders coming your way"
         );
-        exerciseService.addExercise(exercise2);
-        Exercise exercise3 = new Exercise(
+        exerciseService.addExercise(exerciseDto2);
+        ExerciseDto exerciseDto3 = new ExerciseDto(
                 "Deadlift",
                 "Lives up to its name"
         );
-        exerciseService.addExercise(exercise3);
+        exerciseService.addExercise(exerciseDto3);
     }
 }
