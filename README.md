@@ -18,6 +18,8 @@ _Team members: 19, Eskil, Camila_
 
 The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain. 
 
+Hvordan alle er koblet sammen: exercise <-> synch <-> workout <-> synch -> tracker - asynch <- progress, user (?)
+
 Fra arbeidskrav:
 
 The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals.
