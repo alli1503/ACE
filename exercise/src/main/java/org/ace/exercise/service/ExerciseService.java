@@ -10,11 +10,9 @@ import java.util.List;
 
 public interface ExerciseService {
 
-    List<Exercise> findAll();
-    List<Exercise> getAll();
-    Exercise findById(Long id);
-    Exercise addExercise(Exercise exercise);
-    Exercise addExercise(ExerciseDto exerciseDto);
+    List<ExerciseDto> findAll();
+    ExerciseDto findById(Long id);
+    ExerciseDto addExercise(ExerciseDto exerciseDto);
 
 
 }
