@@ -30,32 +30,21 @@ public class ExerciseServiceImpl implements ExerciseService {
     @Autowired
     public ExerciseServiceImpl(ExerciseRepository exerciseRepository) {
         this.exerciseRepository = exerciseRepository;
-        /*
-        ObjectMapper mapper = new ObjectMapper();
-        //File jsonFile = new File("exercise/src/main/resources/exercise.json")  gotta make
-
-        try (InputStream inputStream = new ClassPathResource("exercise.json").getInputStream()){
-            List<Exercise> readExercise = mapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
-            for(Exercise exercise: readExercise) {
-                System.out.println(exercise);
-                testList.add(exercise);
-            }
-        }
-        catch(IOException e){
-            e.printStackTrace();
-        }
-        */
     }
 
     @Override
-    public List<ExerciseDto> findAll(){
+    public List<Exercise> findAll(){
+        return exerciseRepository.findAll();
+    }
+
+    @Override
+    public List<ExerciseDto> findAllDto(){
         List<Exercise> exercises = exerciseRepository.findAll();
         List<ExerciseDto> exerciseDtos = new ArrayList<>();
         for (Exercise exercise: exercises) {
             ExerciseDto exerciseDto = new ExerciseDto(exercise.getId(), exercise.getName(),exercise.getDescription());
             exerciseDtos.add(exerciseDto);
         }
-
         return exerciseDtos;
     };
 

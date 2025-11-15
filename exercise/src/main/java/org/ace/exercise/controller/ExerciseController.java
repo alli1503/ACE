@@ -20,11 +20,20 @@ public class ExerciseController {
         this.exerciseService = exerciseService;
     }
 
+
     @GetMapping
     public ResponseEntity<List<ExerciseDto>> getExercises() {
-        List<ExerciseDto> exercises = exerciseService.findAll();
+        List<ExerciseDto> exercises = exerciseService.findAllDto();
         return new ResponseEntity<>(exercises, HttpStatus.OK);
     }
+
+    /*
+    @GetMapping
+    public ResponseEntity<List<Exercise>> getExercises() {
+        List<Exercise> exercises = exerciseService.findAll();
+        return new ResponseEntity<>(exercises, HttpStatus.OK);
+    }
+*/
     @GetMapping("/{exerciseId}")
     public ResponseEntity<ExerciseDto> getExerciseById(@PathVariable Long exerciseId) {
         ExerciseDto exerciseDto = exerciseService.findById(exerciseId);
