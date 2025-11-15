@@ -49,7 +49,8 @@ const months = [
     'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-const BarGraph = () => {
+
+const BarGraph = ({ selectedExercise }) => {
     const [chartData, setChartData] = useState(null);
 
     useEffect(() => {
@@ -58,7 +59,7 @@ const BarGraph = () => {
 
     const fetchWorkoutHistory = async () => {
         try {
-            const res = await fetch(`http://localhost:8100/api/tracker/1`);
+            const res = await fetch(`http://localhost:8006/api/progress/1/${selectedExercise}`);
             const tracker = await res.json();
 
             const now = new Date();

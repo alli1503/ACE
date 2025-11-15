@@ -89,7 +89,7 @@ export default function Progress () {
 
                         <h2>Monthly activity</h2>
                         <div className="graph">
-                            <MyBarChart/>
+                            <MyBarChart selectedExercise = {selectedExercise}/>
                         </div>
                     </>
                 )}

@@ -21,12 +21,10 @@ import java.util.List;
 @Component
 public class InitData implements CommandLineRunner {
     private final WorkoutService workoutService;
-    private final ExerciseClient exerciseClient;
 
     @Autowired
-    public InitData(WorkoutService workoutService, ExerciseClient exerciseClient) {
+    public InitData(WorkoutService workoutService) {
         this.workoutService = workoutService;
-        this.exerciseClient = exerciseClient;
     }
 
     public void run(String... args) {

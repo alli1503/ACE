@@ -23,8 +23,8 @@ public class InitData implements CommandLineRunner {
                 2L,
                 LocalDate.of(2025,10,26),
                 5,
-                12,
-                60
+                120,
+                480
         );
         progressService.saveProgress(
                 1L,
@@ -32,7 +32,15 @@ public class InitData implements CommandLineRunner {
                 LocalDate.of(2025,10,26),
                 10,
                 12,
-                60
+                36
+        );
+        progressService.saveProgress(
+                1L,
+                1L,
+                LocalDate.of(2025,10,27),
+                10,
+                15,
+                36
         );
     }
 }
