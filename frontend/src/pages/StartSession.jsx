@@ -4,6 +4,8 @@ import {useLocation} from "react-router-dom";
 export default function StartSession() {
     const {state} = useLocation();
     const session = state?.session;
+    console.log("SESSION RECEIVED:", session);
+
 
     const [exerciseMap, setExerciseMap] = useState({});
     const [loggedExercises, setLoggedExercises] = useState([]);
@@ -20,15 +22,15 @@ export default function StartSession() {
                 data.forEach(ex => map[ex.id] = ex.name);
                 setExerciseMap(map);
 
-                if (session?.exercises) {
+                if (session?.exercisestats) {
                     setLoggedExercises(
-                        session.exercises.map((ex) => ({
+                        session.exercisestats.map((ex) => ({
                             ...ex,
-                            sets: ex.sets || "",
-                            reps: ex.reps || "",
-                            weight: ex.kg || "",
+                            sets: ex.sets ?? "",
+                            reps: ex.reps ?? "",
+                            weight: ex.kg ?? "",
                             exerciseId: ex.exerciseId,
-                            id: ex.id,
+                            id: ex.id ?? ex.exerciseId,
                         }))
                     );
                 }
@@ -83,7 +85,7 @@ export default function StartSession() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     userId: 1,
-                    session: { id: session?.id },
+                    sessionId: session?.id,
                     date,
                     duration,
                 }),
@@ -112,6 +114,9 @@ export default function StartSession() {
             .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
     };
 
+    console.log("loggedExercises array:", loggedExercises);
+
+
     return (
         <div className="dashboard">
             <header className="dashboard-header">
@@ -133,6 +138,7 @@ export default function StartSession() {
 
                     {loggedExercises.map((ex) => (
                         <div key={ex.id} className="exercise-card">
+                            {console.log("Logged exercise:", ex)}
                             <h3>{exerciseMap[ex.exerciseId]}</h3>
                             <input
                                 type="number"

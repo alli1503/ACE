@@ -33,7 +33,7 @@ export default function Programs() {
     return (
         <div className="dashboard">
             <header className="dashboard-header">
-                <h1>Workout programs</h1>
+                <h1>Workout Plans</h1>
                 <input
                     type="text"
                     placeholder="Search by goal or type"

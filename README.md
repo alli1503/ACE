@@ -36,14 +36,16 @@ _As a user, I want premade workout programs I can follow so that it is easier to
 - Users should be able to pick one or more workout programs.
 - The system must display these chosen workouts in a clear way that makes them easy to follow during training.
 
-_As a user, I want to log my workouts so that ..._
+_As a user, I want to log my workouts so that I can keep track of what I’ve done and measure my performance over time._
 - The system must allow the user to start a workout.
-- The user should be able to choose an exercise, and add data like weight, sets and reps
-- 
+- The user should be able to choose an exercise from a list, and add data like weight, sets and reps.
+- The system tracks the workout duration automatically.
+- The user can end a workout, which finalizes the session and stores all data.
 
-_As a user, I want to see previous workouts so that I can track my progression at the gym_
-- The workout logs should be stored and saved in the user’s account.
-- The system must show a “history” so users can monitor progression over time.
+_As a user, I want to view my progression for each exercise so that i can monitor how my performance improves over time._
+- The system stores all logged exercise data under the user's account.
+- The history includes date, volume, duration and estimated 1RM.
+- The system visualizes changes over time to highlight progression trends. 
 
 _As a user, I want to create my own workout programs so that I can build a personalized training plan for myself._  
 - The system must allow the users to create, edit and save their own workout programs.
@@ -58,7 +60,9 @@ _As a developer, I want the microservices to be scalable and modular_
 
 ### Architecture overview
 
-ADD PICTURE OF DIAGRAM HERE
+<img width="891" height="596" alt="image" src="https://github.com/user-attachments/assets/1253ece7-38ef-4b46-bbe3-7125aa3e8385" />
+
+
 
 **Main components:**
 

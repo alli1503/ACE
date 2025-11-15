@@ -8,7 +8,7 @@ export default function LogIn() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        console.log("Log in:", {username, password});
+        console.log("Log in: ", {username, password});
         try {
             const res = await fetch("http://localhost:8100/api/auth/login", {
                 method: "POST",
@@ -34,7 +34,7 @@ export default function LogIn() {
         <div className="dashboard">
             <header className="dashboard-header">
                 <h1>Welcome!</h1>
-                <p>Log in</p>
+                <p>Log in to start your fitness journey!</p>
             </header>
                 <form onSubmit={handleSubmit}>
                     <main className="dashboard">
