@@ -244,7 +244,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findAll();
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exercisestat: exerciseStatsList) {
-            StatsDto statsDto = new StatsDto(exercisestat.getId(), exercisestat.getWorkoutSession().getId(), exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
+            StatsDto statsDto = new StatsDto(exercisestat.getId(),exercisestat.getExerciseId(), exercisestat.getWorkoutSession().getId(), exercisestat.getMinutes(), exercisestat.getKg(), exercisestat.getSets(), exercisestat.getReps());
             exerciseDtoList.add(statsDto);
         }
         return exerciseDtoList;
