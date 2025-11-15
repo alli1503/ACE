@@ -174,19 +174,19 @@ public class InitData implements CommandLineRunner {
         workoutService.saveExerciseStats(pullEx3);
         pullEx4.setWorkoutSession(session);
         workoutService.saveExerciseStats(pullEx4);
-        legEx1.setWorkoutSession(session);
+        legEx1.setWorkoutSession(session2);
         workoutService.saveExerciseStats(legEx1);
-        legEx2.setWorkoutSession(session);
+        legEx2.setWorkoutSession(session2);
         workoutService.saveExerciseStats(legEx2);
-        legEx3.setWorkoutSession(session);
+        legEx3.setWorkoutSession(session2);
         workoutService.saveExerciseStats(legEx3);
-        legEx4.setWorkoutSession(session);
+        legEx4.setWorkoutSession(session2);
         workoutService.saveExerciseStats(legEx4);
-        pushEx1.setWorkoutSession(session);
+        pushEx1.setWorkoutSession(session3);
         workoutService.saveExerciseStats(pushEx1);
-        pushEx2.setWorkoutSession(session);
+        pushEx2.setWorkoutSession(session3);
         workoutService.saveExerciseStats(pushEx2);
-        pushEx3.setWorkoutSession(session);
+        pushEx3.setWorkoutSession(session3);
         workoutService.saveExerciseStats(pushEx3);
 
         session.setWorkout(workout);
