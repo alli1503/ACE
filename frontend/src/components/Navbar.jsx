@@ -10,8 +10,8 @@ export default function Navbar () {
             </div>
             <div className="nav-links">
                 <Link to="/home">Home</Link>
-                <Link to="/programs">Programs</Link>
-                <Link to="/log">Log Workout</Link>
+                <Link to="/programs">Workout Plans</Link>
+                <Link to="/log">My Workout</Link>
                 <Link to="/progress">Progress</Link>
             </div>
         </nav>
