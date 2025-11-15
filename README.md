@@ -14,7 +14,7 @@ Password: password
 
 ### Overview of the project 
 
-_Team members: 19(A), 13(C), (E)_
+_Team members: 19(A), 13(C), (E)27
 
 The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain, which communicates through REST and asynchronous messaging. 
 The log in is handled by the User service, and when logged in, the user will be able to explore the application. The frontend retrieves workout programs from the Workout service, exercise data from the Exercise service, and the users progress from the progress service. 
