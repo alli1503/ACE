@@ -43,7 +43,7 @@ public class InitData implements CommandLineRunner {
         pullDayExercises.add(pullEx1);
 
         ExerciseStats pullEx2 = new ExerciseStats(
-                3L,
+                2L,
                 0,
                 100.0,
                 4,
@@ -52,7 +52,7 @@ public class InitData implements CommandLineRunner {
         pullDayExercises.add(pullEx2);
 
         ExerciseStats pullEx3 = new ExerciseStats(
-                8L,
+                3L,
                 0,
                 55.0,
                 3,
@@ -61,7 +61,7 @@ public class InitData implements CommandLineRunner {
         pullDayExercises.add(pullEx3);
 
         ExerciseStats pullEx4 = new ExerciseStats(
-                10L,
+                4L,
                 0,
                 50.0,
                 4,
@@ -72,66 +72,57 @@ public class InitData implements CommandLineRunner {
         List<ExerciseStats> legDayExercises = new ArrayList<>();
 
         ExerciseStats legEx1 = new ExerciseStats(
-                3L,
+                5L,
                 0,
-                100.0,
+                80.0,
                 4,
                 8
         );
         legDayExercises.add(legEx1);
 
         ExerciseStats legEx2 = new ExerciseStats(
-                4L,
+                6L,
                 0,
-                80.0,
+                100.0,
                 4,
                 10
         );
         legDayExercises.add(legEx2);
 
         ExerciseStats legEx3 = new ExerciseStats(
-                5L,
+                7L,
                 0,
-                70.0,
+                20.0,
                 3,
                 12
         );
         legDayExercises.add(legEx3);
 
-        ExerciseStats legEx4 = new ExerciseStats(
-                9L,
-                0,
-                20.0,
-                3,
-                10
-        );
-        legDayExercises.add(legEx4);
-
         List<ExerciseStats> pushDayExercises = new ArrayList<>();
 
         ExerciseStats pushEx1 = new ExerciseStats(
-                6L,
+                8L,
                 0,
-                85,
+                26,
                 4,
-                8
+                12
         );
         pushDayExercises.add(pushEx1);
 
         ExerciseStats pushEx2 = new ExerciseStats(
-                2L,
+                9L,
                 0,
-                30,
+                20,
                 3,
                 10
         );
         pushDayExercises.add(pushEx2);
         ExerciseStats pushEx3 = new ExerciseStats(
-                7L,
+                10L,
                 0,
-                40,
+                80,
                 4,
-                12
+                8
         );
         pushDayExercises.add(pushEx3);
 
@@ -180,8 +171,6 @@ public class InitData implements CommandLineRunner {
         workoutService.saveExerciseStats(legEx2);
         legEx3.setWorkoutSession(session2);
         workoutService.saveExerciseStats(legEx3);
-        legEx4.setWorkoutSession(session2);
-        workoutService.saveExerciseStats(legEx4);
         pushEx1.setWorkoutSession(session3);
         workoutService.saveExerciseStats(pushEx1);
         pushEx2.setWorkoutSession(session3);

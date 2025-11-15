@@ -30,20 +30,20 @@ public class InitData implements CommandLineRunner {
         exerciseService.addExercise(dto1);
 
         ExerciseDto dto2 = new ExerciseDto(
-                "Shoulder press",
-                "Boulder shoulders coming your way"
+                "Deadlift",
+                "Lives up to its name"
         );
         exerciseService.addExercise(dto2);
 
         ExerciseDto dto3 = new ExerciseDto(
-                "Deadlift",
-                "Lives up to its name"
+                "Lat pulldown",
+                "Most beloved exercise"
         );
         exerciseService.addExercise(dto3);
 
         ExerciseDto dto4 = new ExerciseDto(
-                "Hip thrust",
-                "Get that pump"
+                "Barbell Row",
+                "Work that back right"
         );
         exerciseService.addExercise(dto4);
 
@@ -54,34 +54,37 @@ public class InitData implements CommandLineRunner {
         exerciseService.addExercise(dto5);
 
         ExerciseDto dto6 = new ExerciseDto(
-                "Bench press",
-                "Grow them pecs"
+                "Hip thrust",
+                "Get that pump"
         );
         exerciseService.addExercise(dto6);
 
         ExerciseDto dto7 = new ExerciseDto(
-                "Dips",
-                "To look cool in the gym"
+                "Bulgarian split squats",
+                "Will make a grown man cry"
         );
         exerciseService.addExercise(dto7);
 
         ExerciseDto dto8 = new ExerciseDto(
-                "Lat pulldown",
-                "Most beloved exercise"
+                "Shoulder press",
+                "Boulder shoulders coming your way"
         );
         exerciseService.addExercise(dto8);
 
         ExerciseDto dto9 = new ExerciseDto(
-                "Bulgarian split squats",
-                "Will make a grown man cry"
+                "Dips",
+                "To look cool in the gym"
         );
         exerciseService.addExercise(dto9);
 
         ExerciseDto dto10 = new ExerciseDto(
-                "Barbell Row",
-                "Work that back right"
+                "Bench press",
+                "Grow them pecs"
         );
         exerciseService.addExercise(dto10);
+
+
+
     }
 
 }
