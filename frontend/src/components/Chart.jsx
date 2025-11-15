@@ -59,7 +59,7 @@ const BarGraph = ({ selectedExercise }) => {
 
     const fetchWorkoutHistory = async () => {
         try {
-            const res = await fetch(`http://localhost:8006/api/progress/1/${selectedExercise}`);
+            const res = await fetch(`http://localhost:8100/api/progress/1/${selectedExercise}`);
             const tracker = await res.json();
 
             const now = new Date();

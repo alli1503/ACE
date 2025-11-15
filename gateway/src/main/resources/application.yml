@@ -52,7 +52,7 @@ spring:
             - id: progress
               uri: lb://progress/
               predicates:
-                - Path=/api/progress
+                - Path=/api/progress, /api/progress/**
 
             - id: user
               uri: lb://user/
