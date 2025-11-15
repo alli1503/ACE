@@ -25,7 +25,7 @@ export default function Progress () {
         const fetchProgress = async () => {
             try {
                 setLoading(true);
-                const res = await fetch(`http://localhost:8006/api/progress/1/${selectedExercise}`);
+                const res = await fetch(`http://localhost:8100/api/progress/1/${selectedExercise}`);
                 // change user to dynamic user later when it's fully functional
                 const data = await res.json();
                 setProgressdata(data);
