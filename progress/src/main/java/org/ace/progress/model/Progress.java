@@ -4,10 +4,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Entity
+@Getter
+@Setter
 public class Progress {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,10 +22,8 @@ public class Progress {
     private LocalDate date;
 
     private int duration;
-    private double oneRepMaxEstimate;
+    private double oneRepMaxEstimate; // 1RM = Weight * (1+0.0333 * Reps)
     private double totalVolume;
-
-    // 1RM = Weight * (1+0.0333 * Reps)
 
     public Progress(Long userId, Long exerciseId, LocalDate date, int duration, double oneRepMaxEstimate, double totalVolume) {
         this.userId = userId;
@@ -35,59 +37,4 @@ public class Progress {
     public Progress() {
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
-    public Long getExerciseId() {
-        return exerciseId;
-    }
-
-    public void setExerciseId(Long exerciseId) {
-        this.exerciseId = exerciseId;
-    }
-
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
-    }
-
-    public double getOneRepMaxEstimate() {
-        return oneRepMaxEstimate;
-    }
-
-    public void setOneRepMaxEstimate(double oneRepMaxEstimate) {
-        this.oneRepMaxEstimate = oneRepMaxEstimate;
-    }
-
-    public double getTotalVolume() {
-        return totalVolume;
-    }
-
-    public void setTotalVolume(double totalVolume) {
-        this.totalVolume = totalVolume;
-    }
 }

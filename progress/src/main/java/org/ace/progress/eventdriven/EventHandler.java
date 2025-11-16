@@ -24,7 +24,7 @@ public class EventHandler {
     @RabbitListener(queues = "tracker.queue")
     public void handleEventProgress(Map<String, Object> event) {
 
-        System.out.println("information received: " + event);
+        System.out.println("Information received: " + event);
 
         try {
             Long userId = ((Number) event.get("userId")).longValue();
@@ -33,23 +33,19 @@ public class EventHandler {
 
             Map<String, Object> session = (Map<String, Object>) event.get("session");
             if (session == null) {
-                log.warn("no session info");
+                log.warn("No session info found.");
                 return;
             }
 
 
             List<Map<String, Object>> exercises = (List<Map<String, Object>>) session.get("exerciseStats");
             if (exercises == null || exercises.isEmpty()) {
-                log.warn("no exercises found in session");
+                log.warn("No exercises found in session.");
                 return;
             }
 
-            //1RM = Weight * (1+0.0333 * Reps)
             for (Map<String, Object> ex : exercises) {
-     /*
-                Map<String, Object> exercise = (Map<String, Object>) ex.get("exercise");
-                if (exercise == null) continue;
-    */
+
                 Long exerciseId = ((Number) ex.get("exerciseId")).longValue();
                 double weight = ((Number) ex.get("kg")).doubleValue();
                 int sets = ((Number) ex.get("sets")).intValue();
@@ -60,20 +56,12 @@ public class EventHandler {
 
                 progressService.saveProgress(userId, exerciseId, date, duration, oneRepMax, totalVolume);
 
-                log.info("saved progress: user={}, exId={}, volume={}, 1RM={}",
+                log.info("Saved progress: user={}, exId={}, volume={}, 1RM={}",
                         userId, exerciseId, totalVolume, oneRepMax);
             }
 
         } catch (Exception e) {
-            log.error("Error parsing or saving progress event", e);
+            log.error("Error parsing or saving progress event: ", e);
         }
-
     }
-    //String userId = (String) progress.get("userId");
-    //String workoutType = (String) progress.get("workoutType");
-    /*
-    *     public void handleEvent(String message) {
-        log.info("Received message: {}", message);
-    }
-*/
 }

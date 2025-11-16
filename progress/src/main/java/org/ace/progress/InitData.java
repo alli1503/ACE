@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.Random;
 
 @Component
 public class InitData implements CommandLineRunner {
@@ -17,30 +18,26 @@ public class InitData implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-        progressService.saveProgress(
-                1L,
-                2L,
-                LocalDate.of(2025,10,26),
-                5,
-                120,
-                480
-        );
-        progressService.saveProgress(
-                1L,
-                1L,
-                LocalDate.of(2025,10,26),
-                10,
-                12,
-                36
-        );
-        progressService.saveProgress(
-                1L,
-                1L,
-                LocalDate.of(2025,10,27),
-                10,
-                15,
-                36
-        );
+    public void run(String... args) {
+        Random random = new Random();
+
+        for (int i = 0; i < 20; i++) {
+            Long exerciseId = (long) ((i % 10) + 1);
+
+            LocalDate date = LocalDate.now().minusDays(i * 3); // every 3 days
+
+            int duration = 5 + random.nextInt(11);
+            int oneRepMax = 10 + random.nextInt(150);        // 10–160
+            int volume = duration * (10 + random.nextInt(50));
+
+            progressService.saveProgress(
+                    1L,
+                    exerciseId,
+                    date,
+                    duration,
+                    oneRepMax,
+                    volume
+            );
+        }
     }
 }
