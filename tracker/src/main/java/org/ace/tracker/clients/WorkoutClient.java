@@ -33,7 +33,6 @@ public class WorkoutClient {
                 new ParameterizedTypeReference<WorkoutSessionDto>() {}
 
         );
-        System.out.println(response.getBody());
         return response.getBody();
     }
 
@@ -51,12 +50,12 @@ public class WorkoutClient {
         return responseEntity1.getBody();
     }
 
-    public ExerciseStatsDto getExerciseStatsById(Long exerciseStatsId) {
-        ResponseEntity<ExerciseStatsDto> response = restTemplate.exchange(
-                url + "/stats/" + exerciseStatsId,
+    public List<ExerciseStatsDto> getExerciseStatsBySessionId(Long sessionId) {
+        ResponseEntity<List<ExerciseStatsDto>> response = restTemplate.exchange(
+                url + "/stats/session/" + sessionId,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<ExerciseStatsDto>() {}
+                new ParameterizedTypeReference<List<ExerciseStatsDto>>() {}
 
         );
         return response.getBody();

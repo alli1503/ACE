@@ -276,6 +276,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         return statsDto;
     }
 
+
     @Override
     public ExerciseStats saveExerciseStats(ExerciseStats stats) {
         return exerciseStatsRepository.save(stats);
@@ -287,7 +288,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         return exerciseStatsRepository.save(new ExerciseStats(
                 exercise.getId(),
                 statsDto.getMinutes(),
-                statsDto.getMinutes(),
+                statsDto.getKg(),
                 statsDto.getReps(),
                 statsDto.getSets(),
                 session
