@@ -135,7 +135,7 @@ export default function LogWorkout() {
                     }),
                 });
                 const txt = await res.text();
-                console.log(`Stat response for ${ex.name}:`, res.status, txt);
+                console.log(`Stat response for ${ex.name} and session id ${ex.getSession}:`, res.status, txt);
                 if (!res.ok) throw new Error(`Stats failed for ${ex.name}: ${txt}`);
             });
             await Promise.all(statPromises);

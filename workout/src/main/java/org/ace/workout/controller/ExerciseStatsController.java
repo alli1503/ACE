@@ -25,6 +25,7 @@ public class ExerciseStatsController {
 
     @GetMapping("/session/{sessionId}")
     public ResponseEntity<List<StatsDto>> getAllStatsBySessionId(@PathVariable Long sessionId) {
+
         return ResponseEntity.ok(workoutService.findAllStatsById(sessionId));
     }
 

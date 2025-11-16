@@ -234,12 +234,33 @@ public class WorkoutServiceImpl implements WorkoutService {
 
     @Override
     public List<StatsDto> findAllStatsById(Long id) {
+
+        List<ExerciseStats> exerciseStatsList = findAllExerciseStats();
+
+        List<ExerciseStats> filtered = exerciseStatsList.stream()
+                .filter(ex -> ex.getWorkoutSession().getId().equals(id))
+                .toList();
+
+        return filtered.stream()
+                .map(ex -> new StatsDto(
+                        ex.getId(),
+                        ex.getExerciseId(),
+                        ex.getWorkoutSession().getId(),
+                        ex.getMinutes(),
+                        ex.getKg(),
+                        ex.getSets(),
+                        ex.getReps()))
+                .toList();
+
+        /*
         List<ExerciseStats> exerciseStatsList = exerciseStatsRepository.findByWorkoutSession_Id(id);
         List<StatsDto> exerciseDtoList = new ArrayList<>();
         for (ExerciseStats exerciseStat: exerciseStatsList) {
-            exerciseDtoList.add(new StatsDto(exerciseStat.getId(), exerciseStat.getWorkoutSession().getId(), exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
+            exerciseDtoList.add(new StatsDto(exerciseStat.getId(), exerciseStat.getExerciseId(), exerciseStat.getWorkoutSession().getId(), exerciseStat.getMinutes(), exerciseStat.getKg(), exerciseStat.getSets(), exerciseStat.getReps()));
         }
         return exerciseDtoList;
+        */
+
     }
 
     @Override

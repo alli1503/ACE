@@ -7,20 +7,49 @@ import lombok.Setter;
 
 public class ExerciseStatsDto {
     private Long id;
-    private ExerciseDto exercise;
+    private Long exerciseId;
+    private Long sessionId;
+
+    private int minutes;
     private double kg;
     private int sets;
     private int reps;
 
-    public ExerciseStatsDto(Long id, ExerciseDto exercise, double kg, int sets, int reps) {
+    public ExerciseStatsDto(Long id, Long exerciseId, Long sessionId, int minutes, double kg, int sets, int reps) {
         this.id = id;
-        this.exercise = exercise;
+        this.exerciseId = exerciseId;
+        this.sessionId = sessionId;
+        this.minutes = minutes;
         this.kg = kg;
         this.sets = sets;
         this.reps = reps;
     }
 
     public ExerciseStatsDto() {
+    }
+
+    public Long getExerciseId() {
+        return exerciseId;
+    }
+
+    public void setExerciseId(Long exerciseId) {
+        this.exerciseId = exerciseId;
+    }
+
+    public Long getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(Long sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public void setMinutes(int minutes) {
+        this.minutes = minutes;
     }
 
     public Long getId() {
@@ -31,13 +60,6 @@ public class ExerciseStatsDto {
         this.id = id;
     }
 
-    public ExerciseDto getExercise() {
-        return exercise;
-    }
-
-    public void setExercise(ExerciseDto exercise) {
-        this.exercise = exercise;
-    }
 
     public double getKg() {
         return kg;

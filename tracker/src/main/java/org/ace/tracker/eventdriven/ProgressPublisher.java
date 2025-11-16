@@ -38,11 +38,15 @@ public class ProgressPublisher {
     public void publishEventUpdate(Tracker tracker) {
         String routingKey = "tracker.event";
         WorkoutSessionDto sessionDto = workoutClient.getWorkoutSessionById(tracker.getSessionId());
-        List<ExerciseStatsDto> statsDtos = workoutClient.getExerciseStatsBySessionId(tracker.getSessionId());
+        System.out.println(sessionDto.getId());
+        List<ExerciseStatsDto> statsDtos = workoutClient.getExerciseStatsBySessionId(sessionDto.getId());
+        System.out.println(statsDtos.toString());
         for (ExerciseStatsDto statsDto : statsDtos) {
-            ExerciseDto exDto = exerciseClient.getExerciseById(statsDto.getExercise().getId());
-            statsDto.setExercise(exDto);
+            ExerciseDto exDto = exerciseClient.getExerciseById(statsDto.getExerciseId());
+            System.out.println("Exercise id= " + exDto.getId());
+            statsDto.setExerciseId(exDto.getId());
         }
+        System.out.println("etter added exercises= " + statsDtos.toString());
         Map<String, Object> sessionMap = new HashMap<>();
         sessionMap.put("id", sessionDto.getId());
         sessionMap.put("day", sessionDto.getDay());
