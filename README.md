@@ -86,7 +86,7 @@ Responsible for:
 Responsible for:
 - Storing exercise-related information
 
-**Tracking service**: 
+**Tracker service**: 
 
 Responsible for:
  - Handling the completed workout sessions
@@ -95,7 +95,7 @@ Responsible for:
 **Progress service**: 
 
 Responsible for:
- - Giving the user an overview of workout history and progression
+ - Giving the user an overview of exercise history and progression
 
 **Database services**: 
 
