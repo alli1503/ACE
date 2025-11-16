@@ -6,9 +6,7 @@ import org.ace.workout.service.WorkoutService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/stats")
@@ -25,7 +23,6 @@ public class ExerciseStatsController {
 
     @GetMapping("/session/{sessionId}")
     public ResponseEntity<List<StatsDto>> getAllStatsBySessionId(@PathVariable Long sessionId) {
-
         return ResponseEntity.ok(workoutService.findAllStatsById(sessionId));
     }
 

@@ -1,13 +1,11 @@
 package org.ace.exercise.controller;
 
-import org.ace.exercise.model.Exercise;
 import org.ace.exercise.model.ExerciseDto;
 import org.ace.exercise.service.ExerciseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -34,6 +32,5 @@ public class ExerciseController {
     @PostMapping
     public ResponseEntity<ExerciseDto> addExercise(@RequestBody ExerciseDto exerciseDto ) {
         return ResponseEntity.ok(exerciseService.addExercise(exerciseDto));
-
     }
 }

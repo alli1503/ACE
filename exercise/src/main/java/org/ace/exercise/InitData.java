@@ -1,6 +1,5 @@
 package org.ace.exercise;
 
-import org.ace.exercise.model.Exercise;
 import org.ace.exercise.model.ExerciseDto;
 import org.ace.exercise.service.ExerciseService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,9 +81,5 @@ public class InitData implements CommandLineRunner {
                 "Grow them pecs"
         );
         exerciseService.addExercise(dto10);
-
-
-
     }
-
 }

@@ -1,6 +1,5 @@
 package org.ace.workout;
 
-import org.ace.workout.clients.ExerciseClient;
 import org.ace.workout.model.ExerciseStats;
 import org.ace.workout.model.Workout;
 import org.ace.workout.model.WorkoutSession;
@@ -9,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,7 +26,6 @@ public class InitData implements CommandLineRunner {
     }
 
     public void run(String... args) {
-
         //ExerciseStats
         List<ExerciseStats> pullDayExercises = new ArrayList<>();
         ExerciseStats pullEx1 = new ExerciseStats(

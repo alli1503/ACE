@@ -1,31 +1,26 @@
 package org.ace.workout.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
 public class WorkoutSession {
     @Id
     @GeneratedValue
     private Long id;
-    private String day; // monday etc
-    private String sessionType; //push, pull etc
+    private String day;
+    private String sessionType;
 
     @ManyToOne
     @JoinColumn(name = "workout_id")
     @JsonBackReference
-    //@JsonIgnoreProperties("workout")
     private Workout workout;
 
     @OneToMany(mappedBy = "workoutSession", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
@@ -56,45 +51,5 @@ public class WorkoutSession {
     }
 
     public WorkoutSession() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getDay() {
-        return day;
-    }
-
-    public void setDay(String day) {
-        this.day = day;
-    }
-
-    public String getSessionType() {
-        return sessionType;
-    }
-
-    public void setSessionType(String sessionType) {
-        this.sessionType = sessionType;
-    }
-
-    public Workout getWorkout() {
-        return workout;
-    }
-
-    public void setWorkout(Workout workout) {
-        this.workout = workout;
-    }
-
-    public List<ExerciseStats> getExercises() {
-        return exercises;
-    }
-
-    public void setExercises(List<ExerciseStats> exercises) {
-        this.exercises = exercises;
     }
 }

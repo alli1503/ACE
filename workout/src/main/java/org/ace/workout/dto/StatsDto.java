@@ -1,12 +1,10 @@
 package org.ace.workout.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.ace.workout.model.WorkoutSession;
-import org.springframework.cloud.client.loadbalancer.LoadBalancerProperties;
 
+@Getter
+@Setter
 public class StatsDto {
     private Long id;
     private Long exerciseId;
@@ -35,7 +33,6 @@ public class StatsDto {
         this.reps = reps;
     }
 
-    //Mulig feil
     public StatsDto(int minutes, double kg, int sets, int reps){
         this.minutes = minutes;
         this.kg = kg;
@@ -44,53 +41,5 @@ public class StatsDto {
     }
 
     public StatsDto() {
-    }
-
-    public Long getExerciseId() {
-        return exerciseId;
-    }
-
-    public void setExerciseId(Long exerciseId) {
-        this.exerciseId = exerciseId;
-    }
-
-    public Long getSessionId() {
-        return sessionId;
-    }
-
-    public void setSessionId(Long sessionId) {
-        this.sessionId = sessionId;
-    }
-
-    public int getMinutes() {
-        return minutes;
-    }
-
-    public void setMinutes(int minutes) {
-        this.minutes = minutes;
-    }
-
-    public double getKg() {
-        return kg;
-    }
-
-    public void setKg(double kg) {
-        this.kg = kg;
-    }
-
-    public int getSets() {
-        return sets;
-    }
-
-    public void setSets(int sets) {
-        this.sets = sets;
-    }
-
-    public int getReps() {
-        return reps;
-    }
-
-    public void setReps(int reps) {
-        this.reps = reps;
     }
 }
