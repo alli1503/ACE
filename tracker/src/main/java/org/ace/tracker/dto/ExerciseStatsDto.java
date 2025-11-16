@@ -7,14 +7,18 @@ import lombok.Setter;
 @Getter
 public class ExerciseStatsDto {
     private Long id;
-    private ExerciseDto exercise;
+    private Long exerciseId;
+    private Long sessionId;
+    private int minutes;
     private double kg;
     private int sets;
     private int reps;
 
-    public ExerciseStatsDto(Long id, ExerciseDto exercise, double kg, int sets, int reps) {
+    public ExerciseStatsDto(Long id, Long exerciseId, Long sessionId, int minutes, double kg, int sets, int reps) {
         this.id = id;
-        this.exercise = exercise;
+        this.exerciseId = exerciseId;
+        this.sessionId = sessionId;
+        this.minutes = minutes;
         this.kg = kg;
         this.sets = sets;
         this.reps = reps;
