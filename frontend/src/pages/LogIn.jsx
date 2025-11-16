@@ -12,14 +12,14 @@ export default function LogIn() {
         try {
             const res = await fetch("http://localhost:8100/api/auth/login", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username, password}),
                 credentials: "include",
             });
             if (res.ok) {
                 setError("");
                 window.location.href = "/home"
-            } else if (res.status === 401){
+            } else if (res.status === 401) {
                 setError("Invalid username or password")
             }
             const data = await res.json();
@@ -27,7 +27,6 @@ export default function LogIn() {
         } catch (err) {
             setError("Server error, please try again");
         }
-
     };
 
     return (
@@ -36,32 +35,32 @@ export default function LogIn() {
                 <h1>Welcome!</h1>
                 <p>Log in to start your fitness journey!</p>
             </header>
-                <form onSubmit={handleSubmit}>
-                    <main className="dashboard">
-                        <div>
-                            <label htmlFor="username">Username:</label>
-                            <input
-                                type="username"
-                                id="username"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor="password">Password:</label>
-                            <input
-                                type="password"
-                                id="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                            />
-                        </div>
-                        <button type="submit">Log in</button>
-                        <p>{error}</p>
-                    </main>
-                </form>
+            <form onSubmit={handleSubmit}>
+                <main className="dashboard">
+                    <div>
+                        <label htmlFor="username">Username:</label>
+                        <input
+                            type="username"
+                            id="username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="password">Password:</label>
+                        <input
+                            type="password"
+                            id="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <button type="submit">Log in</button>
+                    <p>{error}</p>
+                </main>
+            </form>
         </div>
     )
 };

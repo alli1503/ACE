@@ -29,7 +29,6 @@ public class TrackerController {
     @GetMapping("/{userId}")
     public ResponseEntity<List<Tracker>> getTrackersByUser(@PathVariable("userId") String userId) {
         return ResponseEntity.ok(trackerService.findTrackersByUser(Integer.parseInt(userId)));
-
     }
 
     @PostMapping

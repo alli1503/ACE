@@ -20,7 +20,6 @@ public class ExerciseClient {
     public ExerciseClient(
             RestTemplateBuilder builder,
             @Value("${exercise.client.host}") final String url) {
-        //this.url = "http:/localhost/api/exercise"
         this.url = url;
         this.restTemplate = builder.build();
     }
@@ -30,20 +29,23 @@ public class ExerciseClient {
                 url + "/" + exerciseId,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<ExerciseDto>() {}
+                new ParameterizedTypeReference<ExerciseDto>() {
+                }
 
         );
         return response.getBody();
     }
+
     public List<ExerciseDto> getExercises() {
 
         ResponseEntity<List<ExerciseDto>> responseEntity1 = restTemplate.exchange(
                 url,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<List<ExerciseDto>>() {}
+                new ParameterizedTypeReference<List<ExerciseDto>>() {
+                }
         );
-        System.out.println("Succesfully connected to exercise!" + LocalDate.now());
+        System.out.println("Successfully connected to exercise!" + LocalDate.now());
 
         return responseEntity1.getBody();
     }

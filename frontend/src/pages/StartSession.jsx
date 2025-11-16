@@ -6,7 +6,6 @@ export default function StartSession() {
     const session = state?.session;
     console.log("SESSION RECEIVED:", session);
 
-
     const [exerciseMap, setExerciseMap] = useState({});
     const [loggedExercises, setLoggedExercises] = useState([]);
     const [workoutStarted, setWorkoutStarted] = useState(false);
@@ -46,7 +45,7 @@ export default function StartSession() {
         let interval;
         if (workoutStarted && startTime) {
             interval = setInterval(() => {
-                setTimePassed(Math.floor((Date.now() - startTime)/1000));
+                setTimePassed(Math.floor((Date.now() - startTime) / 1000));
             }, 1000);
         }
         return () => clearInterval(interval);
@@ -67,7 +66,7 @@ export default function StartSession() {
             const statPromises = loggedExercises.map((ex) =>
                 fetch("http://localhost:8100/api/stats", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({
                         exerciseId: ex.exerciseId,
                         sessionId: session.id,
@@ -82,7 +81,7 @@ export default function StartSession() {
 
             await fetch("http://localhost:8100/api/tracker", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
                     userId: 1,
                     sessionId: session?.id,
@@ -101,7 +100,7 @@ export default function StartSession() {
 
     const updateExercise = (id, field, value) => {
         setLoggedExercises((prev) =>
-            prev.map((ex) => (ex.id === id ? { ...ex, [field]: value } : ex))
+            prev.map((ex) => (ex.id === id ? {...ex, [field]: value} : ex))
         );
     };
 
@@ -113,9 +112,7 @@ export default function StartSession() {
             .toString()
             .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
     };
-
     console.log("loggedExercises array:", loggedExercises);
-
 
     return (
         <div className="dashboard">
@@ -124,9 +121,9 @@ export default function StartSession() {
             </header>
 
             {!workoutStarted ? (
-                    <div className="start-container">
-                        <button onClick={handleStart}>Start Session</button>
-                    </div>
+                <div className="start-container">
+                    <button onClick={handleStart}>Start Session</button>
+                </div>
             ) : (
                 <main className="main-content">
                     <div className="workout-header">
