@@ -9,7 +9,6 @@ docker compose up -d
 Login credentials:
 
 Username: muscleman
-
 Password: password
 
 ### Overview of the project 
@@ -20,9 +19,6 @@ The project is a workout and fitness tracking application designed for users who
 The log in is handled by the User service, and when logged in, the user will be able to explore the application. The frontend retrieves workout programs from the Workout service, exercise data from the Exercise service, and the users progress from the progress service. 
 When a user start a new session, the data is collected and handled by the Tracker service. When the session is done, the Tracker service publishes session data to RabbitMQ, and Progress service consumes the message and stores the session. 
 The application is built using microservices, each responsible for a specific domain. That ensures scalability, modularity, and flexibility for future expansion. This way we can have independent development and deployment of features like workout tracking, user management, and program generation, making the system easier to maintain and extend over time. 
-
-Hvordan alle er koblet sammen: exercise <-> synch <-> workout <-> synch -> tracker - asynch <- progress, user (?)
-
 
 ### User stories and requirements:
 
