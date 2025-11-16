@@ -37,7 +37,8 @@ public class EventHandler {
                 return;
             }
 
-            List<Map<String, Object>> exercises = (List<Map<String, Object>>) session.get("exercises");
+
+            List<Map<String, Object>> exercises = (List<Map<String, Object>>) session.get("exerciseStats");
             if (exercises == null || exercises.isEmpty()) {
                 log.warn("no exercises found in session");
                 return;
@@ -45,10 +46,11 @@ public class EventHandler {
 
             //1RM = Weight * (1+0.0333 * Reps)
             for (Map<String, Object> ex : exercises) {
+     /*
                 Map<String, Object> exercise = (Map<String, Object>) ex.get("exercise");
                 if (exercise == null) continue;
-
-                Long exerciseId = ((Number) exercise.get("id")).longValue();
+    */
+                Long exerciseId = ((Number) ex.get("exerciseId")).longValue();
                 double weight = ((Number) ex.get("kg")).doubleValue();
                 int sets = ((Number) ex.get("sets")).intValue();
                 int reps = ((Number) ex.get("reps")).intValue();

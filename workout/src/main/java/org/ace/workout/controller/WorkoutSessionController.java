@@ -28,9 +28,8 @@ public class WorkoutSessionController {
         return ResponseEntity.ok(session);
     }
     @PostMapping
-    public ResponseEntity<String> addSession(@RequestBody SessionDto sessionDto) {
-         workoutService.saveSessionDto(sessionDto);
-        return ResponseEntity.ok("session added");
+    public ResponseEntity<SessionDto> addSession(@RequestBody SessionDto sessionDto) {
+        return ResponseEntity.ok(workoutService.saveSessionDto(sessionDto));
     }
 
     @DeleteMapping("/{sessionId}")

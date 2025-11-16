@@ -29,7 +29,7 @@ public interface WorkoutService {
     WorkoutSession findSessionById(Long id);
     SessionDto findSessionDtoById(Long id);
     WorkoutSession saveSession(WorkoutSession session);
-    WorkoutSession saveSessionDto(SessionDto sessionDto);
+    SessionDto saveSessionDto(SessionDto sessionDto);
     List<WorkoutSession> saveAllSessions(List<WorkoutSession> sessions);
     void deleteSessionById(Long id);
     void deleteAllSessions();

@@ -88,7 +88,6 @@ export default function LogWorkout() {
                 body: JSON.stringify({
                     name: workoutName,
                     goal: "Custom logged workout",
-                    sessionIds: [],
                 }),
             });
             const workoutText = await workoutRes.text();
@@ -109,7 +108,6 @@ export default function LogWorkout() {
                     day,
                     sessionType: "Custom session",
                     workoutId,
-                    exerciseIds: []
                 }),
             });
             const sessionText = await sessionRes.text();
@@ -137,10 +135,26 @@ export default function LogWorkout() {
                     }),
                 });
                 const txt = await res.text();
-                console.log(`Stat response for ${ex.name}:`, res.status, txt);
+                console.log(`Stat response for ${ex.name} and session id ${ex.getSession}:`, res.status, txt);
                 if (!res.ok) throw new Error(`Stats failed for ${ex.name}: ${txt}`);
             });
             await Promise.all(statPromises);
+
+            console.log("Starting to track the workout...");
+            const trackerRes = await fetch("http://localhost:8100/api/tracker", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    userId: 1,
+                    sessionId,
+                    date: new Date(),
+                    timePassed,
+                }),
+            });
+            const trackerText = await trackerRes.text();
+            console.log("Tracker response:", trackerRes.status, trackerText);
+
+            if (!workoutRes.ok) throw new Error(`Workout failed: ${workoutText}`);
 
             alert("Workout successfully logged!");
             setLoggedExercises([]);

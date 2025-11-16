@@ -9,6 +9,7 @@ import java.util.List;
 
 
 public class SessionDto {
+    private Long id;
     private String day;
     private String sessionType;
     private Long workoutId;
@@ -21,7 +22,23 @@ public class SessionDto {
         this.exercisestats = exercisestats;
     }
 
+    public SessionDto(Long id, String day, String sessionType, Long workoutId, List<StatsDto> exercisestats) {
+        this.id = id;
+        this.day = day;
+        this.sessionType = sessionType;
+        this.workoutId = workoutId;
+        this.exercisestats = exercisestats;
+    }
+
     public SessionDto() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getDay() {
@@ -55,4 +72,5 @@ public class SessionDto {
     public void setExercisestats(List<StatsDto> exercisestats) {
         this.exercisestats = exercisestats;
     }
+
 }
