@@ -23,12 +23,12 @@ public class Progress {
 
     // 1RM = Weight * (1+0.0333 * Reps)
 
-    public Progress(Long userId, Long exerciseId, LocalDate date, int duration, double weight, double totalVolume) {
+    public Progress(Long userId, Long exerciseId, LocalDate date, int duration, double oneRepMaxEstimate, double totalVolume) {
         this.userId = userId;
         this.exerciseId = exerciseId;
         this.date = date;
         this.duration = duration;
-        this.oneRepMaxEstimate = weight * (1+0.0333 * totalVolume); //reps
+        this.oneRepMaxEstimate =  oneRepMaxEstimate;
         this.totalVolume = totalVolume;
     }
 
