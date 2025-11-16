@@ -8,8 +8,8 @@ docker compose up -d
 
 Login credentials:
 
-Username: muscleman
-Password: password
+- Username: muscleman
+- Password: password
 
 ### Overview of the project 
 
