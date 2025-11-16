@@ -57,7 +57,7 @@ _As a developer, I want the microservices to be scalable and modular_
 
 ### Architecture overview
 
-<img width="891" height="596" alt="image" src="https://github.com/user-attachments/assets/1253ece7-38ef-4b46-bbe3-7125aa3e8385" />
+<img width="891" height="596" alt="image" src="media/overview.png" />
 
 
 **Main components:**
