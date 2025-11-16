@@ -1,9 +1,11 @@
 import React, {useEffect, useState} from "react";
-import {useLocation} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
+
 
 export default function StartSession() {
     const {state} = useLocation();
     const session = state?.session;
+    const navigate = useNavigate();
     console.log("SESSION RECEIVED:", session);
 
     const [exerciseMap, setExerciseMap] = useState({});
@@ -98,6 +100,7 @@ export default function StartSession() {
         }
 
         setLoggedExercises([]);
+        navigate("/programs");
     };
 
     const updateExercise = (id, field, value) => {

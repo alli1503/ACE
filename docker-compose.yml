@@ -114,11 +114,7 @@ services:
 
   exercise:
     build: ./exercise
-    container_name: exerciseDocker
-    ports:
-      - "8001:8001"
     environment:
-      SERVER_PORT: 8001
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CLOUD_CONSUL_HOST: consul
     depends_on:
@@ -131,18 +127,12 @@ services:
 
   workout:
     build: ./workout
-    container_name: workoutDocker
-    #environment:
-      #- SPRING_PROFILE_ACTIVE=docker
-      #- SPRING_CLOUD_CONSUL_HOST=consul
+
     depends_on:
       - consul
       - gateway
       - postgresworkout
-    ports:
-      - "8002:8002"
     environment:
-      SERVER_PORT: 8002
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CLOUD_CONSUL_HOST: consul
     networks:
@@ -150,30 +140,21 @@ services:
 
   tracker:
     build: ./tracker
-    container_name: trackerDocker
-      #environment:
-      #- SPRING_PROFILE_ACTIVE=docker
-    #- SPRING_CLOUD_CONSUL_HOST=consul
     depends_on:
       - exercise
       - consul
       - gateway
       - postgrestracker
-    ports:
-      - "8003:8003"
     networks:
       - ACE-network
 
   progress:
     build: ./progress
-    container_name: progressDocker
     depends_on:
       - rabbitmq
       - consul
       - postgresprogress
       - gateway
-    ports:
-      - "8006:8006"
     networks:
       - ACE-network
 
@@ -181,35 +162,13 @@ services:
     build: ./user
     container_name: userDocker
     depends_on:
-      #- consul
-      #- gateway
+      - consul
+      - gateway
       - postgresuser
     ports:
       - "8010:8010"
     networks:
       - ACE-network
-
-  #automaplayer:
-  #  image: automaplayer:0.0.1-SNAPSHOT
-  #  build: ./automaplayer
-  #  ports:
-  #    - "8003:8003"
-  #  depends_on:
-  #    - consul
-  #  networks:
-  #    - ACE-network
-
-  #resolver:
-  #  image: resolver:0.0.1-SNAPSHOT
-  #  build: ./resolver
-  #  depends_on:
-  #    - consul
-  #    - rabbitmq
-  #    - postgresresolver
-  #  ports:
-  #    - "8006:8006"
-  #  networks:
-  #    - ACE-network
 
   frontend:
     image: frontend:dev
@@ -221,7 +180,6 @@ services:
       - /app/node_modules
     networks:
       - ACE-network
-
 
 networks:
   ACE-network:
