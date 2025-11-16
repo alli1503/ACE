@@ -24,10 +24,10 @@ public class InitData implements CommandLineRunner {
         for (int i = 0; i < 20; i++) {
             Long exerciseId = (long) ((i % 10) + 1);
 
-            LocalDate date = LocalDate.now().minusDays(i * 3); // every 3 days
+            LocalDate date = LocalDate.now().minusDays(i * 3);
 
             int duration = 5 + random.nextInt(11);
-            int oneRepMax = 10 + random.nextInt(150);        // 10–160
+            int oneRepMax = 10 + random.nextInt(150);
             int volume = duration * (10 + random.nextInt(50));
 
             progressService.saveProgress(
