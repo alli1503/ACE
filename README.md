@@ -8,12 +8,17 @@ docker compose up -d
 
 Login credentials:
 
+To log in to the application:
 - Username: muscleman
 - Password: password
 
+To log in to RabbitMQ:
+ - Username: guest
+ - Password: guest
+
 ### Overview of the project 
 
-_Team members: 19(A), 13(C), (E)27
+_Team members: 19, 13, 27_
 
 The project is a workout and fitness tracking application designed for users who want to track and improve their training routines. The application will allow the users to create their own personalized programs, log their exercises to track progressive overload, as well as follow pre-build workout programs adjusted according to their different goals. The system consists of microservices, each responsible for a specific domain, which communicates through REST and asynchronous messaging. 
 The log in is handled by the User service, and when logged in, the user will be able to explore the application. The frontend retrieves workout programs from the Workout service, exercise data from the Exercise service, and the users progress from the progress service. 
@@ -41,12 +46,11 @@ _As a user, I want to view my progression for each exercise so that i can monito
 _As a user, I want to create my own workout programs so that I can build a personalized training plan for myself._  
 - The system must allow the users to create, edit and save their own workout programs.
 - Custom programs must be saved in the database and appear together with premade programs.
-- Programs should be editable by the user. 
 
 _As a developer, I want the microservices to be scalable and modular_  
 - The services must have a clear structure and be responsible for a specific domain
 - The different services must be independently developed and deployed
-- The system must be easy to maintain and extend over  time
+- The system must be easy to maintain and extend over time
 
 
 ### Architecture overview
@@ -114,4 +118,4 @@ It is used to:
 ### Contributions and responsibilites
 
 When starting the project, candidate 13 had the front end as main responsibility. Candidate 13 also worked on the workout service, as well as progress service to make the connection between the frontend and backend go smoothly, and make the data easily fetched and presented on the front end side of the project.
-Candidate 27 worked on the connection between exercise and workout, as this was important for one of the main priority user stories. Candidate 27 also worked on the service of all modules, with the main goal being that a dto was sent to frontend instead of the actual object, to make sure the data remains protected. When consul and gateway was ready to be implemented, candidate 27 took on the responsibility for making this work. Candidate 19 had the Tracker and Progress services, and the RabbitMQ connection between them as their main responsibility. Candidate 19 also worked on making the user service, as well as the controllers in workout.
+Candidate 27 worked on the connection between exercise and workout, as well as the services of all modules, with the main goal being that a data transfer object was sent to frontend instead of the actual object, to make sure the data remains protected. Candidate 27 had the responsibility of making consul and gateway work. Candidate 19 had the Tracker and Progress services, and the RabbitMQ connection between them as their main responsibility. Candidate 19 also worked on making the user service, as well as the controllers in workout. Even if we had our own responsibilites, we collaborated on most of the application's features and helped each other out when we ran into a problem.
