@@ -88,7 +88,6 @@ export default function LogWorkout() {
                 body: JSON.stringify({
                     name: workoutName,
                     goal: "Custom logged workout",
-                    sessionIds: [],
                 }),
             });
             const workoutText = await workoutRes.text();
@@ -109,7 +108,6 @@ export default function LogWorkout() {
                     day,
                     sessionType: "Custom session",
                     workoutId,
-                    exerciseIds: []
                 }),
             });
             const sessionText = await sessionRes.text();

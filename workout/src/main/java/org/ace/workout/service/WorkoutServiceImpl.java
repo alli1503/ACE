@@ -43,8 +43,6 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<Workout> workoutList = workoutRepository.findAll();
         List<WorkoutDto> workoutDtoList = new ArrayList<>();
 
-
-
         for (Workout workout: workoutList) {
 
             //for each session in workout,
@@ -103,19 +101,23 @@ public class WorkoutServiceImpl implements WorkoutService {
         List<WorkoutSession> sessions = new ArrayList<>();
         List<SessionDto> sessionDtos = workoutDto.getSessions();
 
-        for (SessionDto sessionDto : sessionDtos) {
+        if (sessionDtos != null) {
+            for (SessionDto sessionDto : sessionDtos) {
 
+                saveSessionDto(sessionDto);
 
-            WorkoutSession workoutSession = saveSessionDto(sessionDto);
+                WorkoutSession workoutSession = findSessionById(sessionDto.getId());
 
-            sessions.add(workoutSession);
+                sessions.add(workoutSession);
+            }
         }
-        workoutRepository.save(new Workout(
+        Workout workout = workoutRepository.save(new Workout(
                 workoutDto.getName(),
                 workoutDto.getGoal(),
                 sessions
 
         ));
+        workoutDto.setId(workout.getId());
         return workoutDto;
     }
 
@@ -155,6 +157,7 @@ public class WorkoutServiceImpl implements WorkoutService {
         WorkoutSession workoutSession = sessionRepository.findById(id).orElse(null);
         SessionDto sessionDto = new SessionDto();
         if(workoutSession != null) {
+            sessionDto.setId(workoutSession.getId());
             sessionDto.setDay(workoutSession.getDay());
             sessionDto.setSessionType(workoutSession.getSessionType());
             sessionDto.setWorkoutId(workoutSession.getWorkout().getId());
@@ -169,15 +172,19 @@ public class WorkoutServiceImpl implements WorkoutService {
     }
 
     @Override
-    public WorkoutSession saveSessionDto(SessionDto sessionDto){
+    public SessionDto saveSessionDto(SessionDto sessionDto){
         Workout workout = findWorkoutById(sessionDto.getWorkoutId());
 
-        List<StatsDto> statsDtoList = sessionDto.getExercisestats();
         List<ExerciseStats> exerciseStatsList = new ArrayList<>();
-        for (StatsDto statsDto: statsDtoList) {
-            ExerciseStats exerciseStats = new ExerciseStats(statsDto.getExerciseId(), statsDto.getMinutes(),
-                    statsDto.getKg(), statsDto.getSets(), statsDto.getReps());
-            exerciseStatsList.add(exerciseStats);
+
+        List<StatsDto> statsDtoList = sessionDto.getExercisestats();
+
+        if(statsDtoList != null) {
+            for (StatsDto statsDto : statsDtoList) {
+                ExerciseStats exerciseStats = new ExerciseStats(statsDto.getExerciseId(), statsDto.getMinutes(),
+                        statsDto.getKg(), statsDto.getSets(), statsDto.getReps());
+                exerciseStatsList.add(exerciseStats);
+            }
         }
 
         WorkoutSession workoutSession = sessionRepository.save(new WorkoutSession(
@@ -186,8 +193,9 @@ public class WorkoutServiceImpl implements WorkoutService {
                 workout,
                 exerciseStatsList
         ));
+        sessionDto.setId(workoutSession.getId());
 
-        return workoutSession;
+        return sessionDto;
     }
 /*
     @Override
