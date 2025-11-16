@@ -38,6 +38,12 @@ public class ExerciseStatsController {
         return ResponseEntity.ok(savedStats);
     }
 
+    @PutMapping("/{statsId}")
+    public ResponseEntity<ExerciseStats> updateExerciseStats(@PathVariable Long statsId, @RequestBody StatsDto statsDto) {
+        statsDto.setId(statsId);
+        return ResponseEntity.ok(workoutService.updateExerciseStats(statsDto));
+    }
+
     @DeleteMapping("/{statsId}")
     public ResponseEntity<String> deleteExerciseStatsById(@PathVariable Long statsId) {
         workoutService.deleteExerciseStatsById(statsId);

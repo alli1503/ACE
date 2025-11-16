@@ -266,6 +266,20 @@ public class WorkoutServiceImpl implements WorkoutService {
     }
 
     @Override
+    public ExerciseStats updateExerciseStats(StatsDto statsDto) {
+        ExerciseStats exerciseStats = exerciseStatsRepository.findById(statsDto.getId()).orElse(null);
+        if (exerciseStats != null) {
+            exerciseStats.setExerciseId(statsDto.getExerciseId());
+            exerciseStats.setWorkoutSession(findSessionById(statsDto.getSessionId()));
+            exerciseStats.setMinutes(statsDto.getMinutes());
+            exerciseStats.setKg(statsDto.getKg());
+            exerciseStats.setSets(statsDto.getSets());
+            exerciseStats.setReps(statsDto.getReps());
+        }
+        return exerciseStatsRepository.save(exerciseStats);
+    }
+
+    @Override
     public void deleteExerciseStatsById(Long id) {
         exerciseStatsRepository.deleteById(id);
     }

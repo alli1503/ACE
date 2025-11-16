@@ -63,11 +63,13 @@ export default function StartSession() {
         const date = new Date().toISOString().split("T")[0];
 
         try {
+
             const statPromises = loggedExercises.map((ex) =>
-                fetch("http://localhost:8100/api/stats", {
-                    method: "POST",
+                fetch(`http://localhost:8100/api/stats/${ex.id}`, {
+                    method: "PUT",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({
+                        id: ex.id,
                         exerciseId: ex.exerciseId,
                         sessionId: session.id,
                         minutes: duration,

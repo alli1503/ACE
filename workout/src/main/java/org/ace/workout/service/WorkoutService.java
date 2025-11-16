@@ -37,6 +37,7 @@ public interface WorkoutService {
     ExerciseStats saveExerciseStats(ExerciseStats stats);
     ExerciseStats saveExerciseStats(StatsDto statsDto);
     List<ExerciseStats> saveAllExerciseStats(List<ExerciseStats> statsList);
+    ExerciseStats updateExerciseStats(StatsDto statsDto);
     void deleteExerciseStatsById(Long id);
     void deleteAllExerciseStats();
 }
