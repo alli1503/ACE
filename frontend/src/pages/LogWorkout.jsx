@@ -32,14 +32,14 @@ export default function LogWorkout() {
         let interval;
         if (workoutStarted && startTime) {
             interval = setInterval(() => {
-                setTimePassed(Math.floor((Date.now() - startTime)/1000));
+                setTimePassed(Math.floor((Date.now() - startTime) / 1000));
             }, 1000);
         }
         return () => clearInterval(interval);
     }, [workoutStarted, startTime]);
 
     const handleAddExercise = () => {
-        if(!selectedExercise) return;
+        if (!selectedExercise) return;
 
         const newEntry = {
             id: Date.now(),
@@ -75,16 +75,13 @@ export default function LogWorkout() {
         setEndTime(now);
 
         const duration = Math.floor((now - startTime) / 60000);
-        const day = new Date(now).toLocaleString("en-US", { weekday: "long" });
+        const day = new Date(now).toLocaleString("en-US", {weekday: "long"});
 
         try {
-            console.log("START POSTING WORKOUT");
-
-            // create workout
             console.log("creating workout...");
             const workoutRes = await fetch("http://localhost:8100/api/workout", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
                     name: workoutName,
                     goal: "Custom logged workout",
@@ -104,7 +101,7 @@ export default function LogWorkout() {
             console.log("creating session...");
             const sessionRes = await fetch("http://localhost:8100/api/session", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({
                     day,
                     sessionType: "Custom session",
@@ -121,12 +118,11 @@ export default function LogWorkout() {
             const sessionId = session.id;
             console.log("session created with id:", sessionId);
 
-            // create stats
             console.log("creating stats for each exercise...");
             const statPromises = loggedExercises.map(async (ex) => {
                 const res = await fetch("http://localhost:8100/api/stats", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({
                         exerciseId: ex.exerciseId,
                         sessionId,
@@ -187,7 +183,6 @@ export default function LogWorkout() {
                         </button>
                     </div>
 
-                    {/* Logged exercises */}
                     <div className="logged-exercises">
                         {loggedExercises.map((ex) => (
                             <div key={ex.id} className="exercise-card">
@@ -196,7 +191,6 @@ export default function LogWorkout() {
                         ))}
                     </div>
 
-                    {/* Add new exercise form */}
                     <div className="add-exercise-form">
                         <select
                             className="select-container"

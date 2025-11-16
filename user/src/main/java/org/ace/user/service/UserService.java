@@ -21,6 +21,4 @@ public class UserService implements UserDetailsService {
                 .map(SecurityUser::new)
                 .orElseThrow(() -> new UsernameNotFoundException(username));
     }
-
-
 }

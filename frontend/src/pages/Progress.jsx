@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import MyBarChart from "../components/Chart.jsx";
 
-export default function Progress () {
+export default function Progress() {
     const [progressData, setProgressdata] = useState([]);
     const [exercises, setExercises] = useState([]);
     const [selectedExercise, setSelectedExercise] = useState("");
@@ -26,7 +26,6 @@ export default function Progress () {
             try {
                 setLoading(true);
                 const res = await fetch(`http://localhost:8100/api/progress/1/${selectedExercise}`);
-                // change user to dynamic user later when it's fully functional
                 const data = await res.json();
                 setProgressdata(data);
             } catch (err) {
@@ -89,7 +88,7 @@ export default function Progress () {
 
                         <h2>Monthly activity</h2>
                         <div className="graph">
-                            <MyBarChart selectedExercise = {selectedExercise}/>
+                            <MyBarChart selectedExercise={selectedExercise}/>
                         </div>
                     </>
                 )}

@@ -1,10 +1,10 @@
 package org.ace.tracker.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+@Setter
+@Getter
 public class ExerciseDto {
     private Long Id;
     private String Name;
@@ -17,19 +17,4 @@ public class ExerciseDto {
     public ExerciseDto() {
     }
 
-    public Long getId() {
-        return Id;
-    }
-
-    public void setId(Long id) {
-        Id = id;
-    }
-
-    public String getName() {
-        return Name;
-    }
-
-    public void setName(String name) {
-        Name = name;
-    }
 }

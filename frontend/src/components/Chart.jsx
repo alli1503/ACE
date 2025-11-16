@@ -1,19 +1,19 @@
-import React, {useEffect, useState} from 'react'
-import {Bar} from 'react-chartjs-2'
-import {Chart, registerables} from 'chart.js'
+import React, {useEffect, useState} from 'react';
+import {Bar} from 'react-chartjs-2';
+import {Chart, registerables} from 'chart.js';
 
 Chart.register(...registerables)
 
 export const options = {
     responsive: true,
     plugins: {
-        legend: { display: false, },
-        title: { display: false, },
+        legend: {display: false,},
+        title: {display: false,},
 
         tooltip: {
             callbacks: {
                 title: () => '',
-                label:  (context) => {
+                label: (context) => {
                     const label = context.dataset.label || ''
                     const value = context.parsed.y ?? 0
 
@@ -29,17 +29,17 @@ export const options = {
             display: true,
             ticks: {
                 color: "#999",
-                font: {size:10},
-                callback: function(_, index) {
+                font: {size: 10},
+                callback: function (_, index) {
                     return this.chart.data.labels[index].charAt(0);
                 }
             },
-            grid: { display: false }
+            grid: {display: false}
         },
         y: {
-            grid: { display: true, },
-            border: { display: false, },
-            ticks: { display: false, },
+            grid: {display: true,},
+            border: {display: false,},
+            ticks: {display: false,},
         }
     }
 }
@@ -50,7 +50,7 @@ const months = [
 ];
 
 
-const BarGraph = ({ selectedExercise }) => {
+const BarGraph = ({selectedExercise}) => {
     const [chartData, setChartData] = useState(null);
 
     useEffect(() => {
@@ -72,12 +72,11 @@ const BarGraph = ({ selectedExercise }) => {
                     (now.getMonth() - date.getMonth());
 
                 if (diffMonths >= 0 && diffMonths < 12) {
-                    // Flip index so oldest -> first, newest -> last
                     workoutCount[11 - diffMonths]++;
                 }
             });
             const currentMonth = new Date().getMonth()
-            const lastTwelveMonths = Array.from({ length: 12 }, (_, i) => {
+            const lastTwelveMonths = Array.from({length: 12}, (_, i) => {
                 const monthIndex = (currentMonth - 11 + i + 12) % 12;
                 return months[monthIndex];
             });
@@ -95,7 +94,7 @@ const BarGraph = ({ selectedExercise }) => {
                     },
                 ],
             });
-        } catch(err){
+        } catch (err) {
             console.error("Error loading workout history", err);
         }
     }
@@ -104,7 +103,7 @@ const BarGraph = ({ selectedExercise }) => {
 
     return (
         <div className="bar-graph-container">
-            <Bar data={chartData} options={options} />
+            <Bar data={chartData} options={options}/>
         </div>
     );
 };

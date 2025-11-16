@@ -2,7 +2,7 @@ package org.ace.user.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.ace.user.model.UserDto;
+import org.ace.user.dto.UserDto;
 import org.ace.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -41,7 +41,6 @@ public class UserController {
             );
             SecurityContextHolder.getContext().setAuthentication(auth);
 
-            
             HttpSession session = req.getSession(true);
             session.setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
 
