@@ -37,7 +37,7 @@ public class EventHandler {
                 return;
             }
 
-            List<Map<String, Object>> exercises = (List<Map<String, Object>>) session.get("exercises");
+            List<Map<String, Object>> exercises = (List<Map<String, Object>>) session.get("exerciseStats");
             if (exercises == null || exercises.isEmpty()) {
                 log.warn("no exercises found in session");
                 return;

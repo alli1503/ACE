@@ -33,6 +33,7 @@ public class WorkoutClient {
                 new ParameterizedTypeReference<WorkoutSessionDto>() {}
 
         );
+        System.out.println(response.getBody());
         return response.getBody();
     }
 

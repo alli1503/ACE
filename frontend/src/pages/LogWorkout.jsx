@@ -140,6 +140,22 @@ export default function LogWorkout() {
             });
             await Promise.all(statPromises);
 
+            console.log("Starting to track the workout...");
+            const trackerRes = await fetch("http://localhost:8100/api/tracker", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    userId: 1,
+                    sessionId,
+                    date: new Date(),
+                    timePassed,
+                }),
+            });
+            const trackerText = await trackerRes.text();
+            console.log("Tracker response:", trackerRes.status, trackerText);
+
+            if (!workoutRes.ok) throw new Error(`Workout failed: ${workoutText}`);
+
             alert("Workout successfully logged!");
             setLoggedExercises([]);
         } catch (err) {
