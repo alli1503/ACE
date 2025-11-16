@@ -6,6 +6,8 @@ docker compose build
 
 docker compose up -d
 
+docker compose up -d --scale exercise=2 --scale workout=2 --scale tracker=2 --scale progress=2
+
 Login credentials:
 
 To log in to the application:
