@@ -54,7 +54,7 @@ export default function Programs() {
                                      onClick={() => navigate(`/session/${session.sessionType}`, {state: {session}})}>
                                     <h3>{session.sessionType}</h3>
                                     <div className="workout-grid">
-                                        {session.exercisestats?.sort((a,b) => a.id - b.id).map(stat => (
+                                        {session.exercisestats?.sort((a, b) => a.id - b.id).map(stat => (
                                             <div key={stat.exerciseId} className="exercise-card">
                                                 <h4>{exerciseMap[stat.exerciseId] || "Loading..."}</h4>
 

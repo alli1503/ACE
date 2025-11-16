@@ -30,7 +30,8 @@ public class WorkoutClient {
                 url + "/session/" + sessionId,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<WorkoutSessionDto>() {}
+                new ParameterizedTypeReference<WorkoutSessionDto>() {
+                }
 
         );
         return response.getBody();
@@ -45,17 +46,18 @@ public class WorkoutClient {
                 new ParameterizedTypeReference<>() {
                 }
         );
-        System.out.println("Succesfully connected to workout!" + LocalDate.now());
+        System.out.println("Successfully connected to workout!" + LocalDate.now());
 
         return responseEntity1.getBody();
     }
 
-    public List<ExerciseStatsDto> getExerciseStatsBySessionId(Long sessionId) {
-        ResponseEntity<List<ExerciseStatsDto>> response = restTemplate.exchange(
-                url + "/stats/session/" + sessionId,
+    public ExerciseStatsDto getExerciseStatsById(Long exerciseStatsId) {
+        ResponseEntity<ExerciseStatsDto> response = restTemplate.exchange(
+                url + "/stats/" + exerciseStatsId,
                 HttpMethod.GET,
                 null,
-                new ParameterizedTypeReference<List<ExerciseStatsDto>>() {}
+                new ParameterizedTypeReference<ExerciseStatsDto>() {
+                }
 
         );
         return response.getBody();
@@ -70,7 +72,7 @@ public class WorkoutClient {
                 new ParameterizedTypeReference<>() {
                 }
         );
-        System.out.println("Succesfully connected to workout!" + LocalDate.now());
+        System.out.println("Successfully connected to workout!" + LocalDate.now());
 
         return responseEntity1.getBody();
     }

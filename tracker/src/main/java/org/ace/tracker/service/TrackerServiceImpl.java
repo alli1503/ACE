@@ -1,18 +1,13 @@
 package org.ace.tracker.service;
 
-import jakarta.annotation.PostConstruct;
-import lombok.RequiredArgsConstructor;
 import org.ace.tracker.clients.ExerciseClient;
 import org.ace.tracker.clients.WorkoutClient;
-import org.ace.tracker.dto.ExerciseDto;
 import org.ace.tracker.dto.ExerciseStatsDto;
-import org.ace.tracker.dto.WorkoutSessionDto;
 import org.ace.tracker.eventdriven.ProgressPublisher;
 import org.ace.tracker.model.Tracker;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,15 +35,13 @@ public class TrackerServiceImpl implements TrackerService {
     @Override
     public Tracker addTracker(Tracker tracker) {
         trackers.add(tracker);
-
-        //progressPublisher.publishEventString("String sent");
         progressPublisher.publishEventUpdate(tracker);
 
         return tracker;
     }
 
     @Override
-    public List<Tracker> findTrackersByUser(int userId){
+    public List<Tracker> findTrackersByUser(int userId) {
         return trackers
                 .stream()
                 .filter(tracker -> tracker.getUserId() == userId)

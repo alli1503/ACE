@@ -6,9 +6,7 @@ import java.util.List;
 
 public interface TrackerService {
 
-    public List<Tracker> getAll();
-
-    public Tracker addTracker(Tracker tracker);
-
-    public List<Tracker> findTrackersByUser(int userId);
+    List<Tracker> getAll();
+    Tracker addTracker(Tracker tracker);
+    List<Tracker> findTrackersByUser(int userId);
 }
